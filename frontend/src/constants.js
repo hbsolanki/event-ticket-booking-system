@@ -9,7 +9,7 @@ export const ROUTES = {
   HOME: '/',
   LOGIN: '/login',
   REGISTER: '/register',
-  BOOKINGS: '/bookings',
+  BOOKINGS: '/my-bookings',
   ADMIN: '/admin',
 }
 
@@ -21,6 +21,9 @@ export const API_ENDPOINTS = {
   ME: '/auth/me',
   EVENTS: '/events',
   EVENT_SEARCH: '/events/search',
+  EVENT_BOOK: (eventId) => `/events/${eventId}/book`,
+  MY_BOOKINGS: '/bookings/me',
+  CANCEL_BOOKING: (bookingId) => `/bookings/${bookingId}/cancel`,
 }
 
 /** Validation and error messages used across auth forms. */
@@ -60,4 +63,21 @@ export const EVENT_MESSAGES = {
   FEW_SEATS: 'Few seats left',
   MIN_MAX_PRICE_ERROR: 'Min price cannot exceed max price',
   DATE_RANGE_ERROR: 'Date from cannot be after date to',
+}
+
+export const BOOKINGS_PAGE_SIZE = 10
+
+export const BOOKING_STATUS = {
+  CONFIRMED: 'confirmed',
+  CANCELLED: 'cancelled',
+}
+
+/** User-facing messages for booking creation and cancellation flows. */
+export const BOOKING_MESSAGES = {
+  LOAD_FAILED: 'Failed to load bookings. Please try again.',
+  BOOK_FAILED: 'Booking failed. Please try again.',
+  CANCEL_FAILED: 'Unable to cancel booking. Please try again.',
+  CANCEL_SUCCESS: 'Booking cancelled.',
+  EMPTY: 'You have no bookings yet.',
+  BOOK_SUCCESS: (tickets, eventName) => `Booked ${tickets} ticket(s) for ${eventName}.`,
 }
