@@ -1,3 +1,7 @@
+import { useState } from 'react'
+import { bookTickets } from '../api/bookingsApi.js'
+import AlertBanner from '../components/AlertBanner.jsx'
+import BookingModal from '../components/BookingModal.jsx'
 import EventCard from '../components/EventCard.jsx'
 import EventFilters from '../components/EventFilters.jsx'
 import EventGridSkeleton from '../components/EventGridSkeleton.jsx'
@@ -21,11 +25,54 @@ export default function EventsPage() {
     reload,
   } = useEvents(EVENTS_PAGE_SIZE)
 
+  const [selectedEvent, setSelectedEvent] = useState(null)
+  const [submittingBooking, setSubmittingBooking] = useState(false)
+  const [bookingError, setBookingError] = useState('')
+  const [successMessage, setSuccessMessage] = useState('')
+
+  function openBookingModal(event) {
+    setBookingError('')
+    setSelectedEvent(event)
+  }
+
+  function closeBookingModal() {
+    setBookingError('')
+    setSelectedEvent(null)
+  }
+
+  async function handleConfirmBooking(tickets) {
+    if (!selectedEvent) {
+      return
+    }
+    setSubmittingBooking(true)
+    setBookingError('')
+    try {
+      await bookTickets(selectedEvent.id, tickets)
+      setSelectedEvent(null)
+      setSuccessMessage(`Booked ${tickets} ticket(s) for ${selectedEvent.name}.`)
+      reload()
+    } catch (err) {
+      const data = err?.response?.data
+      const ticketErr = Array.isArray(data?.tickets) ? data.tickets[0] : data?.tickets
+      setBookingError(ticketErr || data?.detail || 'Booking failed. Please try again.')
+    } finally {
+      setSubmittingBooking(false)
+    }
+  }
+
   return (
     <div className="min-h-screen bg-slate-50">
       <Navbar />
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
         <h1 className="text-2xl font-bold text-slate-900">Upcoming events</h1>
+
+        {successMessage && (
+          <AlertBanner
+            variant="success"
+            message={successMessage}
+            onDismiss={() => setSuccessMessage('')}
+          />
+        )}
 
         <EventFilters
           onApply={applyFilters}
@@ -68,7 +115,7 @@ export default function EventsPage() {
           <>
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {events.map((event) => (
-                <EventCard key={event.id} event={event} onBook={() => {}} />
+                <EventCard key={event.id} event={event} onBook={openBookingModal} />
               ))}
             </div>
             <Pagination
@@ -80,6 +127,15 @@ export default function EventsPage() {
           </>
         )}
       </main>
+
+      <BookingModal
+        isOpen={Boolean(selectedEvent)}
+        event={selectedEvent}
+        submitting={submittingBooking}
+        error={bookingError}
+        onConfirm={handleConfirmBooking}
+        onClose={closeBookingModal}
+      />
     </div>
   )
 }
