@@ -19,7 +19,14 @@ export function formatPrice(value) {
 
 /** Format an ISO timestamp into a readable local date and time string. */
 export function formatDateTime(isoString) {
-  return dateTimeFormatter.format(new Date(isoString))
+  if (!isoString) {
+    return ''
+  }
+  const date = new Date(isoString)
+  if (Number.isNaN(date.getTime())) {
+    return ''
+  }
+  return dateTimeFormatter.format(date)
 }
 
 /** Return the human-readable label for an event category. */

@@ -136,4 +136,21 @@ describe('useMyBookings', () => {
     })
     expect(outcome).toEqual({ ok: false, error: 'Unable to cancel booking. Please try again.' })
   })
+
+  it('preserves nested event details when cancel returns event as numeric id', async () => {
+    client.get.mockResolvedValueOnce({ data: { count: 1, results: [BOOKING_1] } })
+    client.post.mockResolvedValueOnce({
+      data: { ...BOOKING_1, event: 10, status: 'cancelled' },
+    })
+
+    const { result } = renderHook(() => useMyBookings())
+    await waitFor(() => expect(result.current.loading).toBe(false))
+
+    await act(async () => {
+      await result.current.cancel(BOOKING_1)
+    })
+
+    expect(result.current.bookings[0].status).toBe('cancelled')
+    expect(result.current.bookings[0].event).toEqual(BOOKING_1.event)
+  })
 })

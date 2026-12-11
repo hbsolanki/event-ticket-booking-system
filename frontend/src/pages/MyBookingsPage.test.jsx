@@ -134,4 +134,23 @@ describe('MyBookingsPage', () => {
     await user.click(screen.getByRole('button', { name: /dismiss/i }))
     expect(screen.queryByText('Event already started.')).not.toBeInTheDocument()
   })
+
+  it('keeps event name, venue, and date after cancel when API returns event id', async () => {
+    const user = userEvent.setup()
+    client.get.mockResolvedValueOnce({ data: { count: 1, results: [BOOKING] } })
+    client.post.mockResolvedValueOnce({
+      data: { ...BOOKING, event: 10, status: 'cancelled' },
+    })
+
+    renderPage()
+    await waitFor(() => expect(screen.getByText('Rock Night')).toBeInTheDocument())
+
+    await user.click(screen.getByRole('button', { name: /cancel booking/i }))
+    await user.click(screen.getByRole('button', { name: /confirm cancel/i }))
+
+    await waitFor(() => expect(screen.getByText('Cancelled')).toBeInTheDocument())
+    expect(screen.getByText('Rock Night')).toBeInTheDocument()
+    expect(screen.getByText('Main Arena')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /cancel/i })).not.toBeInTheDocument()
+  })
 })
