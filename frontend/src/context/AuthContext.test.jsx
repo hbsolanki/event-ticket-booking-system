@@ -179,4 +179,29 @@ describe('AuthContext', () => {
     expect(() => render(<AuthConsumer />)).toThrow(/AuthProvider/i)
     spy.mockRestore()
   })
+
+  it('does not update state if unmounted while /auth/me is pending', async () => {
+    saveTokens({ access: 'acc-1', refresh: 'ref-1' })
+    let resolveMe
+    client.get.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveMe = resolve
+        }),
+    )
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    const { unmount } = render(
+      <AuthProvider>
+        <AuthConsumer />
+      </AuthProvider>,
+    )
+    unmount()
+    await act(async () => {
+      resolveMe({ data: { id: 1, email: 'a@b.com', role: 'user' } })
+    })
+
+    expect(errorSpy).not.toHaveBeenCalled()
+    errorSpy.mockRestore()
+  })
 })

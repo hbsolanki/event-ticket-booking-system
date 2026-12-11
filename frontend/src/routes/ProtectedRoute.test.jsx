@@ -81,4 +81,24 @@ describe('ProtectedRoute & AdminRoute', () => {
     )
     expect(screen.getByText('Admin Panel')).toBeInTheDocument()
   })
+
+  it('AdminRoute shows loading indicator while loading', () => {
+    useAuth.mockReturnValue({ user: null, loading: true, isAdmin: false })
+    renderWithRouter(
+      <AdminRoute>
+        <div>Admin Panel</div>
+      </AdminRoute>,
+    )
+    expect(screen.getByRole('status')).toBeInTheDocument()
+  })
+
+  it('AdminRoute redirects anonymous user to /login', () => {
+    useAuth.mockReturnValue({ user: null, loading: false, isAdmin: false })
+    renderWithRouter(
+      <AdminRoute>
+        <div>Admin Panel</div>
+      </AdminRoute>,
+    )
+    expect(screen.getByText('Login Screen')).toBeInTheDocument()
+  })
 })
