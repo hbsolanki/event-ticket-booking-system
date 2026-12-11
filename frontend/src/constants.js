@@ -20,6 +20,7 @@ export const API_ENDPOINTS = {
   REGISTER: '/auth/register',
   REFRESH: '/auth/refresh',
   ME: '/auth/me',
+  CHANGE_PASSWORD: '/auth/change-password',
   EVENTS: '/events',
   EVENT_SEARCH: '/events/search',
   EVENT_DETAIL: (eventId) => `/events/${eventId}`,
@@ -97,4 +98,16 @@ export const ADMIN_EVENT_MESSAGES = {
   ADD_SEATS_FAILED: 'Failed to add seats.',
   EMPTY: 'No events yet.',
   SEATS_INVALID: 'Enter a whole number of at least 1',
+}
+
+/** User-facing messages for profile update and password change forms. */
+export const PROFILE_MESSAGES = {
+  NAME_REQUIRED: 'Name is required',
+  PROFILE_UPDATED: 'Profile updated.',
+  PROFILE_UPDATE_FAILED: 'Failed to update profile.',
+  CURRENT_PASSWORD_REQUIRED: 'Current password is required',
+  PASSWORD_MIN_LENGTH: `Password must be at least ${MIN_PASSWORD_LENGTH} characters`,
+  PASSWORDS_MISMATCH: 'Passwords do not match',
+  PASSWORD_UPDATED: 'Password updated.',
+  PASSWORD_CHANGE_FAILED: 'Unable to change password.',
 }

@@ -3,9 +3,17 @@ import { KeyRound, User } from 'lucide-react'
 import { changePassword, updateProfile } from '../api/profileApi.js'
 import AlertBanner from '../components/AlertBanner.jsx'
 import Navbar from '../components/Navbar.jsx'
-import { MIN_PASSWORD_LENGTH } from '../constants.js'
+import { MIN_PASSWORD_LENGTH, PROFILE_MESSAGES } from '../constants.js'
 import { useAuth } from '../hooks/useAuth.js'
 
+const INPUT_CLASS =
+  'mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200'
+
+function firstError(value) {
+  return Array.isArray(value) ? value[0] : value
+}
+
+/** Authenticated profile page for updating display name and changing password. */
 export default function ProfilePage() {
   const { user, updateUser } = useAuth()
 
@@ -26,7 +34,7 @@ export default function ProfilePage() {
     setProfileFeedback(null)
     const trimmed = name.trim()
     if (!trimmed) {
-      setNameError('Name is required')
+      setNameError(PROFILE_MESSAGES.NAME_REQUIRED)
       return
     }
     setNameError('')
@@ -35,13 +43,11 @@ export default function ProfilePage() {
       const updated = await updateProfile({ name: trimmed })
       updateUser(updated)
       setName(updated.name)
-      setProfileFeedback({ variant: 'success', message: 'Profile updated.' })
+      setProfileFeedback({ variant: 'success', message: PROFILE_MESSAGES.PROFILE_UPDATED })
     } catch (err) {
-      const serverName = err?.response?.data?.name
+      const data = err?.response?.data
       setNameError(
-        (Array.isArray(serverName) ? serverName[0] : serverName) ||
-          err?.response?.data?.detail ||
-          'Failed to update profile.',
+        firstError(data?.name) || data?.detail || PROFILE_MESSAGES.PROFILE_UPDATE_FAILED,
       )
     } finally {
       setSavingProfile(false)
@@ -53,12 +59,12 @@ export default function ProfilePage() {
     setPasswordFeedback(null)
     const nextErrors = {}
     if (!currentPassword) {
-      nextErrors.current_password = 'Current password is required'
+      nextErrors.current_password = PROFILE_MESSAGES.CURRENT_PASSWORD_REQUIRED
     }
     if (newPassword.length < MIN_PASSWORD_LENGTH) {
-      nextErrors.new_password = `Password must be at least ${MIN_PASSWORD_LENGTH} characters`
+      nextErrors.new_password = PROFILE_MESSAGES.PASSWORD_MIN_LENGTH
     } else if (newPassword !== confirmPassword) {
-      nextErrors.confirm_password = 'Passwords do not match'
+      nextErrors.confirm_password = PROFILE_MESSAGES.PASSWORDS_MISMATCH
     }
     if (Object.keys(nextErrors).length > 0) {
       setPasswordErrors(nextErrors)
@@ -75,26 +81,22 @@ export default function ProfilePage() {
       setCurrentPassword('')
       setNewPassword('')
       setConfirmPassword('')
-      setPasswordFeedback({ variant: 'success', message: 'Password updated.' })
+      setPasswordFeedback({ variant: 'success', message: PROFILE_MESSAGES.PASSWORD_UPDATED })
     } catch (err) {
       const data = err?.response?.data || {}
       const mapped = {}
       if (data.current_password) {
-        mapped.current_password = Array.isArray(data.current_password)
-          ? data.current_password[0]
-          : data.current_password
+        mapped.current_password = firstError(data.current_password)
       }
       if (data.new_password) {
-        mapped.new_password = Array.isArray(data.new_password)
-          ? data.new_password[0]
-          : data.new_password
+        mapped.new_password = firstError(data.new_password)
       }
       if (Object.keys(mapped).length > 0) {
         setPasswordErrors(mapped)
       } else {
         setPasswordFeedback({
           variant: 'error',
-          message: data.detail || 'Unable to change password.',
+          message: data.detail || PROFILE_MESSAGES.PASSWORD_CHANGE_FAILED,
         })
       }
     } finally {
@@ -145,7 +147,7 @@ export default function ProfilePage() {
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className={INPUT_CLASS}
               />
               {nameError && <p className="mt-1 text-xs text-red-600">{nameError}</p>}
             </div>
@@ -186,7 +188,7 @@ export default function ProfilePage() {
                 type="password"
                 value={currentPassword}
                 onChange={(e) => setCurrentPassword(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className={INPUT_CLASS}
               />
               {passwordErrors.current_password && (
                 <p className="mt-1 text-xs text-red-600">{passwordErrors.current_password}</p>
@@ -202,7 +204,7 @@ export default function ProfilePage() {
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className={INPUT_CLASS}
               />
               {passwordErrors.new_password && (
                 <p className="mt-1 text-xs text-red-600">{passwordErrors.new_password}</p>
@@ -218,7 +220,7 @@ export default function ProfilePage() {
                 type="password"
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
-                className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+                className={INPUT_CLASS}
               />
               {passwordErrors.confirm_password && (
                 <p className="mt-1 text-xs text-red-600">{passwordErrors.confirm_password}</p>
