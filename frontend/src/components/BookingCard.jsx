@@ -1,11 +1,13 @@
 import { useState } from 'react'
 import { Calendar, MapPin, Ticket } from 'lucide-react'
+import { BOOKING_STATUS } from '../constants.js'
 import { canCancel } from '../utils/bookingRules.js'
 import { formatDateTime, formatPrice } from '../utils/formatters.js'
 
+/** Display a user's booking with status badge and two-step cancellation confirmation. */
 export default function BookingCard({ booking, onCancel }) {
   const [confirming, setConfirming] = useState(false)
-  const isCancelled = booking.status === 'cancelled'
+  const isCancelled = booking.status === BOOKING_STATUS.CANCELLED
   const cancellable = canCancel(booking)
 
   const badgeClass = isCancelled

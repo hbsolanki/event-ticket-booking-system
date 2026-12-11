@@ -7,7 +7,7 @@ import EventFilters from '../components/EventFilters.jsx'
 import EventGridSkeleton from '../components/EventGridSkeleton.jsx'
 import Navbar from '../components/Navbar.jsx'
 import Pagination from '../components/Pagination.jsx'
-import { EVENT_MESSAGES, EVENTS_PAGE_SIZE } from '../constants.js'
+import { BOOKING_MESSAGES, EVENT_MESSAGES, EVENTS_PAGE_SIZE } from '../constants.js'
 import { useEvents } from '../hooks/useEvents.js'
 
 /** Events discovery dashboard with search filters, loading skeleton, and pagination. */
@@ -49,12 +49,12 @@ export default function EventsPage() {
     try {
       await bookTickets(selectedEvent.id, tickets)
       setSelectedEvent(null)
-      setSuccessMessage(`Booked ${tickets} ticket(s) for ${selectedEvent.name}.`)
+      setSuccessMessage(BOOKING_MESSAGES.BOOK_SUCCESS(tickets, selectedEvent.name))
       reload()
     } catch (err) {
       const data = err?.response?.data
       const ticketErr = Array.isArray(data?.tickets) ? data.tickets[0] : data?.tickets
-      setBookingError(ticketErr || data?.detail || 'Booking failed. Please try again.')
+      setBookingError(ticketErr || data?.detail || BOOKING_MESSAGES.BOOK_FAILED)
     } finally {
       setSubmittingBooking(false)
     }

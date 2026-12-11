@@ -139,6 +139,7 @@ function BookingModalDialog({ event, submitting, error, onConfirm, onClose }) {
   )
 }
 
+/** Accessible ticket-booking dialog with focus trap, live total, and server error display. */
 export default function BookingModal({
   isOpen,
   event,

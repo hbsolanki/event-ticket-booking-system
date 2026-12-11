@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { fetchEvents } from '../api/eventsApi.js'
 import { EVENT_MESSAGES, EVENTS_PAGE_SIZE } from '../constants.js'
+import { useLatestRequest } from './useLatestRequest.js'
 
 /** Manage paginated events, filter state, loading/error states, and stale-response cancellation. */
 export function useEvents(pageSize = EVENTS_PAGE_SIZE) {
@@ -13,7 +14,7 @@ export function useEvents(pageSize = EVENTS_PAGE_SIZE) {
   const [fieldErrors, setFieldErrors] = useState({})
   const [reloadTick, setReloadTick] = useState(0)
 
-  const requestIdRef = useRef(0)
+  const { nextRequestId, isLatest } = useLatestRequest()
 
   const beginFetch = useCallback(() => {
     setLoading(true)
@@ -22,18 +23,18 @@ export function useEvents(pageSize = EVENTS_PAGE_SIZE) {
   }, [])
 
   useEffect(() => {
-    const currentId = ++requestIdRef.current
+    const currentId = nextRequestId()
 
     fetchEvents({ filters, page, pageSize })
       .then((data) => {
-        if (currentId !== requestIdRef.current) {
+        if (!isLatest(currentId)) {
           return
         }
         setEvents(data.results || [])
         setCount(data.count || 0)
       })
       .catch((err) => {
-        if (currentId !== requestIdRef.current) {
+        if (!isLatest(currentId)) {
           return
         }
         if (err?.response?.status === 400 && typeof err.response.data === 'object') {
@@ -43,11 +44,11 @@ export function useEvents(pageSize = EVENTS_PAGE_SIZE) {
         }
       })
       .finally(() => {
-        if (currentId === requestIdRef.current) {
+        if (isLatest(currentId)) {
           setLoading(false)
         }
       })
-  }, [filters, page, pageSize, reloadTick])
+  }, [filters, page, pageSize, reloadTick, nextRequestId, isLatest])
 
   const updatePage = useCallback(
     (nextPage) => {

@@ -5,11 +5,10 @@ import BookingCard from '../components/BookingCard.jsx'
 import EventGridSkeleton from '../components/EventGridSkeleton.jsx'
 import Navbar from '../components/Navbar.jsx'
 import Pagination from '../components/Pagination.jsx'
-import { ROUTES } from '../constants.js'
+import { BOOKING_MESSAGES, BOOKINGS_PAGE_SIZE, ROUTES } from '../constants.js'
 import { useMyBookings } from '../hooks/useMyBookings.js'
 
-const BOOKINGS_PAGE_SIZE = 10
-
+/** Paginated list of the logged-in user's bookings with cancellation support. */
 export default function MyBookingsPage() {
   const { bookings, count, page, loading, error, setPage, reload, cancel } = useMyBookings()
   const [feedback, setFeedback] = useState(null)
@@ -18,7 +17,7 @@ export default function MyBookingsPage() {
     setFeedback(null)
     const outcome = await cancel(booking)
     if (outcome.ok) {
-      setFeedback({ variant: 'success', message: 'Booking cancelled.' })
+      setFeedback({ variant: 'success', message: BOOKING_MESSAGES.CANCEL_SUCCESS })
     } else {
       setFeedback({ variant: 'error', message: outcome.error })
     }
@@ -62,7 +61,7 @@ export default function MyBookingsPage() {
 
         {!loading && !error && bookings.length === 0 && (
           <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
-            <p className="text-sm text-slate-600">You have no bookings yet.</p>
+            <p className="text-sm text-slate-600">{BOOKING_MESSAGES.EMPTY}</p>
             <Link
               to={ROUTES.HOME}
               className="mt-4 inline-block rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"

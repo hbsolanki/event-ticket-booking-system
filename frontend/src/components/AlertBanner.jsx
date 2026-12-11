@@ -1,5 +1,6 @@
 import { AlertCircle, CheckCircle2 } from 'lucide-react'
 
+/** Inline status or error banner with optional dismiss button. */
 export default function AlertBanner({ variant = 'success', message, onDismiss }) {
   if (!message) {
     return null
