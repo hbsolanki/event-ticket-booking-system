@@ -205,4 +205,25 @@ describe('AuthContext', () => {
     expect(errorSpy).not.toHaveBeenCalled()
     errorSpy.mockRestore()
   })
+
+  it('updateUser replaces user in context without reloading', async () => {
+    let authRef
+    saveTokens({ access: 'acc', refresh: 'ref' })
+    client.get.mockResolvedValueOnce({
+      data: { id: 1, email: 'user@example.com', name: 'Old Name', role: 'user' },
+    })
+
+    render(
+      <AuthProvider>
+        <AuthConsumer onReady={(a) => (authRef = a)} />
+      </AuthProvider>,
+    )
+    await waitFor(() => expect(screen.getByTestId('user')).toHaveTextContent('user@example.com'))
+
+    act(() => {
+      authRef.updateUser({ id: 1, email: 'user@example.com', name: 'Updated Name', role: 'user' })
+    })
+
+    expect(authRef.user.name).toBe('Updated Name')
+  })
 })

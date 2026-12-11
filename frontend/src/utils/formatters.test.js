@@ -18,4 +18,10 @@ describe('formatters', () => {
     expect(categoryLabel('sports')).toBe('Sports')
     expect(categoryLabel('theatre')).toBe('Theatre')
   })
+
+  it('formatDateTime returns empty string for missing or invalid dates', () => {
+    expect(formatDateTime('')).toBe('')
+    expect(formatDateTime(null)).toBe('')
+    expect(formatDateTime('not-a-date')).toBe('')
+  })
 })

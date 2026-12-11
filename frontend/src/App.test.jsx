@@ -74,7 +74,7 @@ describe('App routing', () => {
     })
     const { unmount: unmountUser } = renderApp('/admin')
     expect(screen.getByRole('heading', { name: /upcoming events/i })).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /admin/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /^admin$/i })).not.toBeInTheDocument()
     unmountUser()
 
     useAuth.mockReturnValue({
@@ -85,6 +85,23 @@ describe('App routing', () => {
     })
     renderApp('/admin')
     expect(screen.getByRole('heading', { name: /manage events/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /admin/i })).toHaveAttribute('href', '/admin')
+    expect(screen.getByRole('link', { name: /^admin$/i })).toHaveAttribute('href', '/admin')
+  })
+
+  it('redirects anonymous user from /profile to /login and renders ProfilePage for authenticated user', () => {
+    useAuth.mockReturnValue({ user: null, loading: false, isAdmin: false, login: vi.fn() })
+    const { unmount } = renderApp('/profile')
+    expect(screen.getByLabelText(/email/i)).toBeInTheDocument()
+    unmount()
+
+    useAuth.mockReturnValue({
+      user: { id: 1, email: 'user@example.com', name: 'Demo', role: 'user' },
+      loading: false,
+      isAdmin: false,
+      logout: vi.fn(),
+      updateUser: vi.fn(),
+    })
+    renderApp('/profile')
+    expect(screen.getByRole('heading', { name: /profile/i })).toBeInTheDocument()
   })
 })

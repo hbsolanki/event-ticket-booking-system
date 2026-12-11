@@ -4,6 +4,7 @@ import AdminEventsPage from '../pages/AdminEventsPage.jsx'
 import EventsPage from '../pages/EventsPage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import MyBookingsPage from '../pages/MyBookingsPage.jsx'
+import ProfilePage from '../pages/ProfilePage.jsx'
 import RegisterPage from '../pages/RegisterPage.jsx'
 import { AdminRoute, ProtectedRoute } from './ProtectedRoute.jsx'
 
@@ -26,6 +27,14 @@ export default function AppRoutes() {
         element={
           <ProtectedRoute>
             <MyBookingsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.PROFILE}
+        element={
+          <ProtectedRoute>
+            <ProfilePage />
           </ProtectedRoute>
         }
       />
