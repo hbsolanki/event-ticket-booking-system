@@ -46,3 +46,8 @@ class TestUserModel:
         assert admin.is_admin is True
         assert admin.is_staff is True
         assert admin.is_superuser is True
+
+    def test_user_str_returns_email(self) -> None:
+        """str(user) returns the user's email address."""
+        user = User.objects.create_user(email="str@example.com", password="Password123!")
+        assert str(user) == "str@example.com"
