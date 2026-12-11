@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import BookingModal from './BookingModal.jsx'
 
@@ -46,7 +46,9 @@ describe('BookingModal', () => {
     expect(dialog).toHaveAccessibleName(/pycon summit/i)
     expect(dialog.contains(document.activeElement)).toBe(true)
 
-    expect(screen.getByText(/₹500\.00/)).toBeInTheDocument()
+    const priceRow = screen.getByText(/price per ticket/i).closest('p')
+    expect(within(priceRow).getByText(/₹500\.00/)).toBeInTheDocument()
+    expect(screen.getByTestId('booking-total')).toHaveTextContent('₹500.00')
     const minusBtn = screen.getByRole('button', { name: /decrease tickets/i })
     const plusBtn = screen.getByRole('button', { name: /increase tickets/i })
     expect(minusBtn).toBeDisabled()
