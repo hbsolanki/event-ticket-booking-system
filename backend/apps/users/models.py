@@ -5,6 +5,8 @@ from typing import Any
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
 from django.db import models
 
+from apps.users.constants import MAX_NAME_LENGTH, MAX_ROLE_LENGTH, ROLE_ADMIN, ROLE_USER
+
 
 class UserManager(BaseUserManager["User"]):
     """Manager for creating regular users and superusers using email."""
@@ -42,12 +44,14 @@ class User(AbstractBaseUser, PermissionsMixin):
     """Custom user model that authenticates with email instead of username."""
 
     class Role(models.TextChoices):
-        USER = "user", "User"
-        ADMIN = "admin", "Admin"
+        """Supported user roles."""
+
+        USER = ROLE_USER, "User"
+        ADMIN = ROLE_ADMIN, "Admin"
 
     email = models.EmailField(unique=True)
-    name = models.CharField(max_length=255, blank=True, default="")
-    role = models.CharField(max_length=10, choices=Role.choices, default=Role.USER)
+    name = models.CharField(max_length=MAX_NAME_LENGTH, blank=True, default="")
+    role = models.CharField(max_length=MAX_ROLE_LENGTH, choices=Role.choices, default=Role.USER)
     is_active = models.BooleanField(default=True)
     is_staff = models.BooleanField(default=False)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -63,4 +67,5 @@ class User(AbstractBaseUser, PermissionsMixin):
         return self.role == self.Role.ADMIN
 
     def __str__(self) -> str:
+        """Return the user's email as its string representation."""
         return self.email

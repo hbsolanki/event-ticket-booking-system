@@ -4,6 +4,7 @@ from typing import Any
 
 from rest_framework import serializers
 
+from apps.users.constants import MIN_PASSWORD_LENGTH
 from apps.users.models import User
 from apps.users.services import register_user
 
@@ -11,10 +12,12 @@ from apps.users.services import register_user
 class RegisterSerializer(serializers.ModelSerializer):
     """Serializer for validating and creating a new user account."""
 
-    password = serializers.CharField(write_only=True, min_length=8)
+    password = serializers.CharField(write_only=True, min_length=MIN_PASSWORD_LENGTH)
     name = serializers.CharField(required=False, allow_blank=True, default="")
 
     class Meta:
+        """Serializer metadata."""
+
         model = User
         fields = ("id", "email", "name", "password")
         read_only_fields = ("id",)
