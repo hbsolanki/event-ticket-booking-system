@@ -1,6 +1,7 @@
 """Thin API views for bookings."""
 
 from django.db.models import QuerySet
+from drf_spectacular.utils import extend_schema
 from rest_framework import generics, status
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.request import Request
@@ -22,6 +23,12 @@ class BookTicketsView(APIView):
 
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(
+        tags=["Bookings"],
+        summary="Book tickets for an upcoming event",
+        request=BookTicketsSerializer,
+        responses={201: BookingSerializer},
+    )
     def post(self, request: Request, event_id: int) -> Response:
         """Validate ticket count and create a booking for the authenticated user."""
         serializer = BookTicketsSerializer(data=request.data)
@@ -34,6 +41,7 @@ class BookTicketsView(APIView):
         return Response(BookingSerializer(booking).data, status=status.HTTP_201_CREATED)
 
 
+@extend_schema(tags=["Bookings"], summary="List current user's bookings")
 class MyBookingsView(generics.ListAPIView):
     """GET /api/bookings/me endpoint returning the user's bookings."""
 
@@ -42,6 +50,8 @@ class MyBookingsView(generics.ListAPIView):
 
     def get_queryset(self) -> QuerySet[Booking]:
         """Return bookings belonging to the authenticated user."""
+        if getattr(self, "swagger_fake_view", False):
+            return Booking.objects.none()
         return get_user_bookings(self.request.user)
 
 
@@ -50,6 +60,12 @@ class CancelBookingView(APIView):
 
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(
+        tags=["Bookings"],
+        summary="Cancel a booking",
+        request=None,
+        responses={200: BookingSerializer},
+    )
     def post(self, request: Request, booking_id: int) -> Response:
         """Cancel a booking owned by the authenticated user and restore seats."""
         booking = cancel_booking(user=request.user, booking_id=booking_id)
