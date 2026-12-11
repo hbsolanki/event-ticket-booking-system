@@ -106,4 +106,32 @@ describe('BookingModal', () => {
     await user.click(screen.getByRole('button', { name: /cancel/i }))
     expect(onClose).toHaveBeenCalledTimes(2)
   })
+
+  it('traps Tab and Shift+Tab focus within the dialog and unmounts cleanly', async () => {
+    const user = userEvent.setup()
+    const { unmount } = render(
+      <BookingModal
+        isOpen
+        event={SAMPLE_EVENT}
+        onConfirm={vi.fn()}
+        onClose={vi.fn()}
+      />,
+    )
+
+    const closeBtn = screen.getByRole('button', { name: /close modal/i })
+    const confirmBtn = screen.getByRole('button', { name: /confirm booking/i })
+
+    expect(closeBtn).toHaveFocus()
+    await user.keyboard('{Shift>}{Tab}{/Shift}')
+    expect(confirmBtn).toHaveFocus()
+
+    await user.keyboard('{Tab}')
+    expect(closeBtn).toHaveFocus()
+
+    await user.tab()
+    expect(screen.getByRole('button', { name: /increase tickets/i })).toHaveFocus()
+
+    unmount()
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
 })
