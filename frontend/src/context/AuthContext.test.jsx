@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
-import { AuthProvider, useAuth } from './AuthContext.jsx'
+import { AuthProvider } from './AuthContext.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 import client from '../api/client.js'
 import { getAccessToken, getRefreshToken, saveTokens } from '../api/tokenStorage.js'
 
@@ -178,5 +179,30 @@ describe('AuthContext', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
     expect(() => render(<AuthConsumer />)).toThrow(/AuthProvider/i)
     spy.mockRestore()
+  })
+
+  it('does not update state if unmounted while /auth/me is pending', async () => {
+    saveTokens({ access: 'acc-1', refresh: 'ref-1' })
+    let resolveMe
+    client.get.mockImplementationOnce(
+      () =>
+        new Promise((resolve) => {
+          resolveMe = resolve
+        }),
+    )
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    const { unmount } = render(
+      <AuthProvider>
+        <AuthConsumer />
+      </AuthProvider>,
+    )
+    unmount()
+    await act(async () => {
+      resolveMe({ data: { id: 1, email: 'a@b.com', role: 'user' } })
+    })
+
+    expect(errorSpy).not.toHaveBeenCalled()
+    errorSpy.mockRestore()
   })
 })

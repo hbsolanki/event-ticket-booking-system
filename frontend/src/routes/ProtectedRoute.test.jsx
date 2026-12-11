@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 import { AdminRoute, ProtectedRoute } from './ProtectedRoute.jsx'
 
-vi.mock('../context/AuthContext.jsx', () => ({
+vi.mock('../hooks/useAuth.js', () => ({
   useAuth: vi.fn(),
 }))
 
@@ -80,5 +80,25 @@ describe('ProtectedRoute & AdminRoute', () => {
       </AdminRoute>,
     )
     expect(screen.getByText('Admin Panel')).toBeInTheDocument()
+  })
+
+  it('AdminRoute shows loading indicator while loading', () => {
+    useAuth.mockReturnValue({ user: null, loading: true, isAdmin: false })
+    renderWithRouter(
+      <AdminRoute>
+        <div>Admin Panel</div>
+      </AdminRoute>,
+    )
+    expect(screen.getByRole('status')).toBeInTheDocument()
+  })
+
+  it('AdminRoute redirects anonymous user to /login', () => {
+    useAuth.mockReturnValue({ user: null, loading: false, isAdmin: false })
+    renderWithRouter(
+      <AdminRoute>
+        <div>Admin Panel</div>
+      </AdminRoute>,
+    )
+    expect(screen.getByText('Login Screen')).toBeInTheDocument()
   })
 })

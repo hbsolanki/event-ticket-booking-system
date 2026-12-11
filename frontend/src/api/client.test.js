@@ -131,4 +131,50 @@ describe('api client', () => {
     await expect(client.get('/events')).rejects.toMatchObject({ response: { status: 400 } })
     expect(adapter).toHaveBeenCalledTimes(1)
   })
+
+  it('rejects and clears tokens on 401 when no refresh token is stored', async () => {
+    localStorage.setItem('access_token', 'acc-only')
+    const adapter = vi.fn(async (config) => {
+      throw makeAxiosError(401, config)
+    })
+    client.defaults.adapter = adapter
+
+    await expect(client.get('/events')).rejects.toThrow(/no refresh token/i)
+    expect(getAccessToken()).toBeNull()
+    expect(adapter).toHaveBeenCalledTimes(1)
+  })
+
+  it('uses single-flight refresh when parallel requests hit 401', async () => {
+    saveTokens({ access: 'expired-acc', refresh: 'valid-ref' })
+    let refreshCount = 0
+    const adapter = vi.fn(async (config) => {
+      if (config.url === '/auth/refresh') {
+        refreshCount += 1
+        return {
+          data: { access: 'fresh-acc' },
+          status: 200,
+          statusText: 'OK',
+          headers: {},
+          config,
+        }
+      }
+      if (config.headers.Authorization === 'Bearer expired-acc') {
+        throw makeAxiosError(401, config)
+      }
+      return {
+        data: { url: config.url },
+        status: 200,
+        statusText: 'OK',
+        headers: {},
+        config,
+      }
+    })
+    client.defaults.adapter = adapter
+
+    const [r1, r2] = await Promise.all([client.get('/events'), client.get('/bookings/me')])
+
+    expect(refreshCount).toBe(1)
+    expect(r1.data.url).toBe('/events')
+    expect(r2.data.url).toBe('/bookings/me')
+  })
 })

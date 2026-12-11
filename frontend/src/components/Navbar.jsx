@@ -1,7 +1,7 @@
 import { LogOut, ShieldCheck, Ticket } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ROUTES } from '../constants.js'
-import { useAuth } from '../context/AuthContext.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 
 /** Top navigation bar displaying links, user email, and logout control. */
 export default function Navbar() {

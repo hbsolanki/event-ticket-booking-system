@@ -1,10 +1,10 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 import LoginPage from './LoginPage.jsx'
 
-vi.mock('../context/AuthContext.jsx', () => ({
+vi.mock('../hooks/useAuth.js', () => ({
   useAuth: vi.fn(),
 }))
 
@@ -108,5 +108,19 @@ describe('LoginPage', () => {
     })
     renderLogin()
     expect(screen.getByText('Events Home')).toBeInTheDocument()
+  })
+
+  it('shows fallback error message on network or unexpected error', async () => {
+    const user = userEvent.setup()
+    mockLogin.mockRejectedValueOnce(new Error('Network Error'))
+    renderLogin()
+
+    await user.type(screen.getByLabelText(/email/i), 'a@b.com')
+    await user.type(screen.getByLabelText(/password/i), 'Password123!')
+    await user.click(screen.getByRole('button', { name: /sign in|log in/i }))
+
+    await waitFor(() =>
+      expect(screen.getByText(/unable to sign in/i)).toBeInTheDocument(),
+    )
   })
 })
