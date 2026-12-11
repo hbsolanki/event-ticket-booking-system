@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { API_ENDPOINTS } from '../constants.js'
 import {
   clearTokens,
   getAccessToken,
@@ -7,7 +8,7 @@ import {
 } from './tokenStorage.js'
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api'
-const AUTH_SKIP_RETRY_PATHS = ['/auth/login', '/auth/refresh']
+const AUTH_SKIP_RETRY_PATHS = [API_ENDPOINTS.LOGIN, API_ENDPOINTS.REFRESH]
 
 const client = axios.create({
   baseURL: BASE_URL,
@@ -15,6 +16,7 @@ const client = axios.create({
 
 let refreshPromise = null
 
+/** Exchange the stored refresh token for a new access token (single-flight). */
 function requestNewAccessToken() {
   if (!refreshPromise) {
     const refresh = getRefreshToken()
@@ -22,7 +24,7 @@ function requestNewAccessToken() {
       return Promise.reject(new Error('No refresh token available'))
     }
     refreshPromise = client
-      .post('/auth/refresh', { refresh })
+      .post(API_ENDPOINTS.REFRESH, { refresh })
       .then((res) => {
         const nextAccess = res.data.access
         setAccessToken(nextAccess)

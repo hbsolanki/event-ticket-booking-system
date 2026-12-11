@@ -2,8 +2,10 @@ import { Lock, LogIn, Mail } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import FormField from '../components/FormField.jsx'
+import { AUTH_MESSAGES, ROUTES } from '../constants.js'
 import { useAuth } from '../context/AuthContext.jsx'
 
+/** Sign-in page for existing EventHub users. */
 export default function LoginPage() {
   const { user, login } = useAuth()
   const navigate = useNavigate()
@@ -15,16 +17,16 @@ export default function LoginPage() {
   const [submitting, setSubmitting] = useState(false)
 
   if (user) {
-    return <Navigate to="/" replace />
+    return <Navigate to={ROUTES.HOME} replace />
   }
 
   function validate() {
     const next = {}
     if (!email.trim()) {
-      next.email = 'Email is required'
+      next.email = AUTH_MESSAGES.EMAIL_REQUIRED
     }
     if (!password) {
-      next.password = 'Password is required'
+      next.password = AUTH_MESSAGES.PASSWORD_REQUIRED
     }
     setErrors(next)
     return Object.keys(next).length === 0
@@ -40,10 +42,9 @@ export default function LoginPage() {
     setSubmitting(true)
     try {
       await login(email.trim(), password)
-      navigate('/')
+      navigate(ROUTES.HOME)
     } catch (error) {
-      const detail = error?.response?.data?.detail || 'Unable to sign in. Please try again.'
-      setServerError(detail)
+      setServerError(error?.response?.data?.detail || AUTH_MESSAGES.LOGIN_FAILED)
     } finally {
       setSubmitting(false)
     }
@@ -101,7 +102,7 @@ export default function LoginPage() {
 
         <p className="mt-6 text-center text-sm text-slate-600">
           New here?{' '}
-          <Link to="/register" className="font-medium text-indigo-600 hover:text-indigo-700">
+          <Link to={ROUTES.REGISTER} className="font-medium text-indigo-600 hover:text-indigo-700">
             Create account
           </Link>
         </p>

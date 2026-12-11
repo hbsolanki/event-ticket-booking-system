@@ -2,10 +2,12 @@ import { Lock, Mail, User, UserPlus } from 'lucide-react'
 import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import FormField from '../components/FormField.jsx'
+import { AUTH_MESSAGES, MIN_PASSWORD_LENGTH, ROUTES } from '../constants.js'
 import { useAuth } from '../context/AuthContext.jsx'
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
+/** Registration page for creating a new EventHub account. */
 export default function RegisterPage() {
   const { user, register } = useAuth()
   const navigate = useNavigate()
@@ -18,19 +20,19 @@ export default function RegisterPage() {
   const [submitting, setSubmitting] = useState(false)
 
   if (user) {
-    return <Navigate to="/" replace />
+    return <Navigate to={ROUTES.HOME} replace />
   }
 
   function validate() {
     const next = {}
     if (!name.trim()) {
-      next.name = 'Name is required'
+      next.name = AUTH_MESSAGES.NAME_REQUIRED
     }
     if (!EMAIL_PATTERN.test(email.trim())) {
-      next.email = 'Enter a valid email address'
+      next.email = AUTH_MESSAGES.EMAIL_INVALID
     }
-    if (password.length < 8) {
-      next.password = 'Password must be at least 8 characters'
+    if (password.length < MIN_PASSWORD_LENGTH) {
+      next.password = AUTH_MESSAGES.PASSWORD_MIN_LENGTH
     }
     setErrors(next)
     return Object.keys(next).length === 0
@@ -46,7 +48,7 @@ export default function RegisterPage() {
     setSubmitting(true)
     try {
       await register(email.trim(), password, name.trim())
-      navigate('/')
+      navigate(ROUTES.HOME)
     } catch (error) {
       const data = error?.response?.data
       if (data && typeof data === 'object') {
@@ -65,7 +67,7 @@ export default function RegisterPage() {
           return
         }
       }
-      setServerError('Registration failed. Please try again.')
+      setServerError(AUTH_MESSAGES.REGISTER_FAILED)
     } finally {
       setSubmitting(false)
     }
@@ -133,7 +135,7 @@ export default function RegisterPage() {
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Already have an account?{' '}
-          <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-700">
+          <Link to={ROUTES.LOGIN} className="font-medium text-indigo-600 hover:text-indigo-700">
             Sign in
           </Link>
         </p>
