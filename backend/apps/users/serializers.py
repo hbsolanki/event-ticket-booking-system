@@ -35,3 +35,14 @@ class RegisterSerializer(serializers.ModelSerializer):
             password=validated_data["password"],
             name=validated_data.get("name", ""),
         )
+
+
+class UserSerializer(serializers.ModelSerializer):
+    """Read-only serializer for the authenticated user's profile."""
+
+    class Meta:
+        """Serializer metadata."""
+
+        model = User
+        fields = ("id", "email", "name", "role")
+        read_only_fields = fields
