@@ -92,9 +92,7 @@ class TestBookEventAPI:
         event.refresh_from_db()
         assert event.seats_available == 5
 
-    def test_started_event_returns_400_under_detail_key(
-        self, user_api_client: APIClient
-    ) -> None:
+    def test_started_event_returns_400_under_detail_key(self, user_api_client: APIClient) -> None:
         """Booking an already-started event returns 400 under 'detail'."""
         event = EventFactory(starts_at=timezone.now() - timedelta(hours=1), seats_available=10)
         response = user_api_client.post(
