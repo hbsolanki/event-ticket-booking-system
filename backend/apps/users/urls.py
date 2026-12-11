@@ -2,15 +2,27 @@
 
 from django.urls import path
 from rest_framework.permissions import AllowAny
-from rest_framework_simplejwt.views import TokenObtainPairView
+from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
-from apps.users.views import RegisterView
+from apps.users.constants import (
+    ROUTE_AUTH_LOGIN,
+    ROUTE_AUTH_ME,
+    ROUTE_AUTH_REFRESH,
+    ROUTE_AUTH_REGISTER,
+)
+from apps.users.views import MeView, RegisterView
 
 urlpatterns = [
-    path("register", RegisterView.as_view(), name="auth-register"),
+    path("register", RegisterView.as_view(), name=ROUTE_AUTH_REGISTER),
     path(
         "login",
         TokenObtainPairView.as_view(permission_classes=[AllowAny]),
-        name="auth-login",
+        name=ROUTE_AUTH_LOGIN,
     ),
+    path(
+        "refresh",
+        TokenRefreshView.as_view(permission_classes=[AllowAny]),
+        name=ROUTE_AUTH_REFRESH,
+    ),
+    path("me", MeView.as_view(), name=ROUTE_AUTH_ME),
 ]
