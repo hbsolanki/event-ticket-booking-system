@@ -75,4 +75,23 @@ describe('BookingCard', () => {
     expect(onCancel).not.toHaveBeenCalled()
     expect(screen.getByRole('button', { name: /cancel booking/i })).toBeInTheDocument()
   })
+
+  it('renders safely when event is missing or a non-object id', () => {
+    const { rerender } = render(
+      <BookingCard
+        booking={{ ...CONFIRMED_FUTURE_BOOKING, event: 10, status: 'cancelled' }}
+        onCancel={vi.fn()}
+      />,
+    )
+    expect(screen.getByText('Event')).toBeInTheDocument()
+    expect(screen.getByText('Cancelled')).toBeInTheDocument()
+
+    rerender(
+      <BookingCard
+        booking={{ ...CONFIRMED_FUTURE_BOOKING, event: null, status: 'cancelled' }}
+        onCancel={vi.fn()}
+      />,
+    )
+    expect(screen.getByText('Event')).toBeInTheDocument()
+  })
 })
