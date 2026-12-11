@@ -1,7 +1,7 @@
 """Thin API views for events."""
 
 from django.db.models import QuerySet
-from rest_framework import viewsets
+from rest_framework import status, viewsets
 from rest_framework.decorators import action
 from rest_framework.permissions import BasePermission, IsAuthenticated
 from rest_framework.request import Request
@@ -9,7 +9,8 @@ from rest_framework.response import Response
 
 from apps.events.models import Event
 from apps.events.selectors import get_upcoming_events, search_upcoming_events
-from apps.events.serializers import EventSerializer
+from apps.events.serializers import AddSeatsSerializer, EventSerializer
+from apps.events.services import add_seats
 from common.permissions import IsAdminRole
 
 
@@ -27,7 +28,7 @@ class EventViewSet(viewsets.ModelViewSet):
 
     def get_permissions(self) -> list[BasePermission]:
         """Require admin role for mutations and authentication for reads."""
-        if self.action in ("create", "update", "destroy"):
+        if self.action in ("create", "update", "destroy", "add_seats"):
             return [IsAuthenticated(), IsAdminRole()]
         return [IsAuthenticated()]
 
@@ -38,3 +39,11 @@ class EventViewSet(viewsets.ModelViewSet):
         page = self.paginate_queryset(queryset)
         serializer = self.get_serializer(page, many=True)
         return self.get_paginated_response(serializer.data)
+
+    @action(detail=True, methods=["post"], url_path="add-seats")
+    def add_seats(self, request: Request, pk: str | None = None) -> Response:
+        """Add seats to an upcoming event (admin only)."""
+        serializer = AddSeatsSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        event = add_seats(event_id=int(pk), seats=serializer.validated_data["seats"])
+        return Response(EventSerializer(event).data, status=status.HTTP_200_OK)
