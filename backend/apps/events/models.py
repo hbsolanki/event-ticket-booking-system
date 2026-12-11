@@ -8,6 +8,9 @@ from apps.events.constants import (
     MAX_CODE_LENGTH,
     MAX_NAME_LENGTH,
     MAX_VENUE_LENGTH,
+    MIN_TICKET_PRICE,
+    TICKET_PRICE_DECIMAL_PLACES,
+    TICKET_PRICE_MAX_DIGITS,
     EventCategory,
 )
 
@@ -20,7 +23,10 @@ class Event(models.Model):
     venue = models.CharField(max_length=MAX_VENUE_LENGTH)
     category = models.CharField(max_length=MAX_CATEGORY_LENGTH, choices=EventCategory.choices)
     starts_at = models.DateTimeField()
-    ticket_price = models.DecimalField(max_digits=10, decimal_places=2)
+    ticket_price = models.DecimalField(
+        max_digits=TICKET_PRICE_MAX_DIGITS,
+        decimal_places=TICKET_PRICE_DECIMAL_PLACES,
+    )
     seats_available = models.PositiveIntegerField()
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -31,7 +37,7 @@ class Event(models.Model):
         ordering = ["starts_at"]
         constraints = [
             models.CheckConstraint(
-                condition=models.Q(ticket_price__gte=0),
+                condition=models.Q(ticket_price__gte=MIN_TICKET_PRICE),
                 name="event_ticket_price_gte_0",
             ),
         ]

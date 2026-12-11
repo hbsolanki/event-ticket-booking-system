@@ -44,9 +44,7 @@ class TestEventUpdateAPI:
         assert event.name == "Updated Event"
         assert event.seats_available == 50
 
-    def test_admin_can_update_event_keeping_its_own_code(
-        self, admin_api_client: APIClient
-    ) -> None:
+    def test_admin_can_update_event_keeping_its_own_code(self, admin_api_client: APIClient) -> None:
         """Keeping the event's own code (even with different casing) returns 200."""
         event = EventFactory(code="SAME01")
         payload = _update_payload(code="same01")
@@ -54,9 +52,7 @@ class TestEventUpdateAPI:
         response = admin_api_client.put(f"/api/events/{event.id}", data=payload, format="json")
         assert response.status_code == status.HTTP_200_OK
 
-    def test_update_with_another_events_code_returns_400(
-        self, admin_api_client: APIClient
-    ) -> None:
+    def test_update_with_another_events_code_returns_400(self, admin_api_client: APIClient) -> None:
         """Using a code belonging to another event returns 400."""
         EventFactory(code="TAKEN01")
         event = EventFactory(code="MINE01")
@@ -69,9 +65,7 @@ class TestEventUpdateAPI:
     def test_anonymous_cannot_update_event(self, anon_client: APIClient) -> None:
         """Unauthenticated client receives 401."""
         event = EventFactory()
-        response = anon_client.put(
-            f"/api/events/{event.id}", data=_update_payload(), format="json"
-        )
+        response = anon_client.put(f"/api/events/{event.id}", data=_update_payload(), format="json")
         assert response.status_code == status.HTTP_401_UNAUTHORIZED
 
     def test_normal_user_cannot_update_event(self, user_api_client: APIClient) -> None:
@@ -84,7 +78,5 @@ class TestEventUpdateAPI:
 
     def test_update_unknown_event_returns_404(self, admin_api_client: APIClient) -> None:
         """Unknown event id returns 404."""
-        response = admin_api_client.put(
-            "/api/events/999999", data=_update_payload(), format="json"
-        )
+        response = admin_api_client.put("/api/events/999999", data=_update_payload(), format="json")
         assert response.status_code == status.HTTP_404_NOT_FOUND

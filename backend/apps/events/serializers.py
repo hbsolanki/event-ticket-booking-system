@@ -6,6 +6,7 @@ from decimal import Decimal
 from django.utils import timezone
 from rest_framework import serializers
 
+from apps.events.constants import MIN_TICKET_PRICE
 from apps.events.models import Event
 
 
@@ -51,14 +52,8 @@ class EventSerializer(serializers.ModelSerializer):
 
     def validate_ticket_price(self, value: Decimal) -> Decimal:
         """Ensure ticket_price is non-negative."""
-        if value < 0:
+        if value < MIN_TICKET_PRICE:
             raise serializers.ValidationError("Ticket price cannot be negative.")
-        return value
-
-    def validate_seats_available(self, value: int) -> int:
-        """Ensure seats_available is non-negative."""
-        if value < 0:
-            raise serializers.ValidationError("Seats available cannot be negative.")
         return value
 
     def validate_starts_at(self, value: datetime) -> datetime:
