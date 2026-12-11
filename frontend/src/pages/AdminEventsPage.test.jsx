@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react'
+import { render, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import client from '../api/client.js'
@@ -102,7 +102,10 @@ describe('AdminEventsPage', () => {
     await user.click(screen.getByRole('button', { name: /add seats/i }))
     await user.type(screen.getByLabelText(/seats to add/i), '10')
     await user.click(screen.getByRole('button', { name: /^add seats$/i }))
-    await waitFor(() => expect(screen.getByText(/30/)).toBeInTheDocument())
+    await waitFor(() => {
+      const row = screen.getByText('PyCon').closest('tr')
+      expect(within(row).getByText('30')).toBeInTheDocument()
+    })
 
     await user.click(screen.getByRole('button', { name: /delete/i }))
     expect(client.delete).not.toHaveBeenCalled()
