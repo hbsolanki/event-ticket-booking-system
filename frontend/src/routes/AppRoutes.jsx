@@ -1,10 +1,11 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { ROUTES } from '../constants.js'
+import AdminEventsPage from '../pages/AdminEventsPage.jsx'
 import EventsPage from '../pages/EventsPage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import MyBookingsPage from '../pages/MyBookingsPage.jsx'
 import RegisterPage from '../pages/RegisterPage.jsx'
-import { ProtectedRoute } from './ProtectedRoute.jsx'
+import { AdminRoute, ProtectedRoute } from './ProtectedRoute.jsx'
 
 /** Top-level route table for the application. */
 export default function AppRoutes() {
@@ -26,6 +27,14 @@ export default function AppRoutes() {
           <ProtectedRoute>
             <MyBookingsPage />
           </ProtectedRoute>
+        }
+      />
+      <Route
+        path={ROUTES.ADMIN}
+        element={
+          <AdminRoute>
+            <AdminEventsPage />
+          </AdminRoute>
         }
       />
       <Route path="*" element={<Navigate to={ROUTES.HOME} replace />} />

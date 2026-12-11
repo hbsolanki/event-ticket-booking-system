@@ -1,47 +1,12 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useState } from 'react'
 import { Minus, Plus, X } from 'lucide-react'
+import { useDialogFocusTrap } from '../hooks/useDialogFocusTrap.js'
 import { formatPrice } from '../utils/formatters.js'
 
 function BookingModalDialog({ event, submitting, error, onConfirm, onClose }) {
   const [tickets, setTickets] = useState(1)
   const titleId = useId()
-  const dialogRef = useRef(null)
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) {
-      return undefined
-    }
-    const focusable = dialog.querySelectorAll(
-      'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
-    )
-    if (focusable.length > 0) {
-      focusable[0].focus()
-    } else {
-      dialog.focus()
-    }
-
-    function handleKeyDown(e) {
-      if (e.key === 'Escape') {
-        onClose()
-        return
-      }
-      if (e.key === 'Tab' && focusable.length > 0) {
-        const first = focusable[0]
-        const last = focusable[focusable.length - 1]
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
-        }
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [onClose])
+  const dialogRef = useDialogFocusTrap(onClose)
 
   const maxSeats = Math.max(1, event.seats_available)
   const totalPrice = Number(event.ticket_price) * tickets
