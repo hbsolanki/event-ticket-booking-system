@@ -13,9 +13,10 @@ from apps.events.constants import (
     TICKET_PRICE_MAX_DIGITS,
     EventCategory,
 )
+from common.models import TimeStampedModel
 
 
-class Event(models.Model):
+class Event(TimeStampedModel):
     """Represents a ticketed event."""
 
     code = models.CharField(max_length=MAX_CODE_LENGTH, unique=True)
@@ -28,8 +29,6 @@ class Event(models.Model):
         decimal_places=TICKET_PRICE_DECIMAL_PLACES,
     )
     seats_available = models.PositiveIntegerField()
-    created_at = models.DateTimeField(auto_now_add=True)
-    updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
         """Model metadata and database constraints."""
