@@ -38,7 +38,12 @@ export default function Navbar() {
                 <span>Admin</span>
               </Link>
             )}
-            <span className="hidden text-slate-500 sm:inline">{user.email}</span>
+            <Link
+              to={ROUTES.PROFILE}
+              className="font-medium text-slate-600 hover:text-indigo-600"
+            >
+              {user.name || user.email}
+            </Link>
             <button
               type="button"
               onClick={handleLogout}

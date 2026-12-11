@@ -10,6 +10,7 @@ export const ROUTES = {
   LOGIN: '/login',
   REGISTER: '/register',
   BOOKINGS: '/my-bookings',
+  PROFILE: '/profile',
   ADMIN: '/admin',
 }
 
