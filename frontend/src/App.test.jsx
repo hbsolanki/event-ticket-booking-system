@@ -59,4 +59,32 @@ describe('App routing', () => {
     renderApp('/my-bookings')
     expect(screen.getByRole('heading', { name: /my bookings/i })).toBeInTheDocument()
   })
+
+  it('guards /admin for admin users only and shows Admin link only for admins', () => {
+    useAuth.mockReturnValue({ user: null, loading: false, isAdmin: false, login: vi.fn() })
+    const { unmount: unmountAnon } = renderApp('/admin')
+    expect(screen.getByLabelText(/email/i)).toBeInTheDocument()
+    unmountAnon()
+
+    useAuth.mockReturnValue({
+      user: { id: 1, email: 'user@example.com', role: 'user' },
+      loading: false,
+      isAdmin: false,
+      logout: vi.fn(),
+    })
+    const { unmount: unmountUser } = renderApp('/admin')
+    expect(screen.getByRole('heading', { name: /upcoming events/i })).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /admin/i })).not.toBeInTheDocument()
+    unmountUser()
+
+    useAuth.mockReturnValue({
+      user: { id: 2, email: 'admin@example.com', role: 'admin' },
+      loading: false,
+      isAdmin: true,
+      logout: vi.fn(),
+    })
+    renderApp('/admin')
+    expect(screen.getByRole('heading', { name: /manage events/i })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /admin/i })).toHaveAttribute('href', '/admin')
+  })
 })
