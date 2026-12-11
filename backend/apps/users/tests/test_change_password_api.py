@@ -117,9 +117,7 @@ class TestChangePasswordAPI:
             ({}, "current_password"),
         ],
     )
-    def test_missing_fields_return_400(
-        self, payload: dict[str, str], missing_key: str
-    ) -> None:
+    def test_missing_fields_return_400(self, payload: dict[str, str], missing_key: str) -> None:
         """Missing required fields return 400 under the matching field key."""
         user = UserFactory(password="OldPassword1!")
         client = _jwt_client_for(user)

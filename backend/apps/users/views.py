@@ -7,7 +7,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from apps.users.constants import AUTH_SCHEMA_TAG
+from apps.users.constants import AUTH_SCHEMA_TAG, MSG_PASSWORD_UPDATED
 from apps.users.models import User
 from apps.users.serializers import (
     ChangePasswordSerializer,
@@ -75,4 +75,4 @@ class ChangePasswordView(APIView):
             current_password=serializer.validated_data["current_password"],
             new_password=serializer.validated_data["new_password"],
         )
-        return Response({"detail": "Password updated."}, status=status.HTTP_200_OK)
+        return Response({"detail": MSG_PASSWORD_UPDATED}, status=status.HTTP_200_OK)
