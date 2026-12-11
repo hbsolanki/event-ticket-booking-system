@@ -1,6 +1,6 @@
 import { Navigate } from 'react-router-dom'
 import { ROUTES } from '../constants.js'
-import { useAuth } from '../context/AuthContext.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 
 function AuthLoadingFallback() {
   return (

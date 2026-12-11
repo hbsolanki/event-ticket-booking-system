@@ -1,5 +1,6 @@
 import { act, render, screen, waitFor } from '@testing-library/react'
-import { AuthProvider, useAuth } from './AuthContext.jsx'
+import { AuthProvider } from './AuthContext.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 import client from '../api/client.js'
 import { getAccessToken, getRefreshToken, saveTokens } from '../api/tokenStorage.js'
 

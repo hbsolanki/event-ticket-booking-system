@@ -1,10 +1,10 @@
 import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 import LoginPage from './LoginPage.jsx'
 
-vi.mock('../context/AuthContext.jsx', () => ({
+vi.mock('../hooks/useAuth.js', () => ({
   useAuth: vi.fn(),
 }))
 

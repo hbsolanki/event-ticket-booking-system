@@ -1,9 +1,9 @@
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import { useAuth } from '../context/AuthContext.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 import { AdminRoute, ProtectedRoute } from './ProtectedRoute.jsx'
 
-vi.mock('../context/AuthContext.jsx', () => ({
+vi.mock('../hooks/useAuth.js', () => ({
   useAuth: vi.fn(),
 }))
 

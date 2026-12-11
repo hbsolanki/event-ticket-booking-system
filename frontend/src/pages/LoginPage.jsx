@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { Link, Navigate, useNavigate } from 'react-router-dom'
 import FormField from '../components/FormField.jsx'
 import { AUTH_MESSAGES, ROUTES } from '../constants.js'
-import { useAuth } from '../context/AuthContext.jsx'
+import { useAuth } from '../hooks/useAuth.js'
 
 /** Sign-in page for existing EventHub users. */
 export default function LoginPage() {
