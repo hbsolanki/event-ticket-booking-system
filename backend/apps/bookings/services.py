@@ -23,14 +23,20 @@ def _validate_ticket_count(tickets: int) -> None:
         raise InvalidTicketCount()
 
 
+def _lock_upcoming_event(event_id: int) -> Event:
+    """Lock the Event row for update and ensure the event has not started."""
+    event = Event.objects.select_for_update().get(pk=event_id)
+    if event.has_started:
+        raise EventAlreadyStarted()
+    return event
+
+
 def book_tickets(*, user: Any, event_id: int, tickets: int) -> Booking:
     """Book tickets for an upcoming event atomically and snapshot the total price."""
     _validate_ticket_count(tickets)
 
     with transaction.atomic():
-        event = Event.objects.select_for_update().get(pk=event_id)
-        if event.has_started:
-            raise EventAlreadyStarted()
+        event = _lock_upcoming_event(event_id)
         if tickets > event.seats_available:
             raise SeatsUnavailable()
 
@@ -51,13 +57,10 @@ def cancel_booking(*, user: Any, booking_id: int) -> Booking:
         booking = Booking.objects.select_for_update().get(pk=booking_id)
         if booking.user_id != user.id:
             raise NotBookingOwner()
-
-        event = Event.objects.select_for_update().get(pk=booking.event_id)
         if booking.status == BookingStatus.CANCELLED:
             raise BookingAlreadyCancelled()
-        if event.has_started:
-            raise EventAlreadyStarted()
 
+        event = _lock_upcoming_event(booking.event_id)
         booking.status = BookingStatus.CANCELLED
         event.seats_available += booking.tickets
         event.save(update_fields=["seats_available"])
