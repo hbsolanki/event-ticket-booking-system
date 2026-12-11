@@ -14,7 +14,7 @@ from apps.bookings.serializers import (
     BookingSerializer,
     BookTicketsSerializer,
 )
-from apps.bookings.services import book_tickets
+from apps.bookings.services import book_tickets, cancel_booking
 
 
 class BookTicketsView(APIView):
@@ -43,3 +43,14 @@ class MyBookingsView(generics.ListAPIView):
     def get_queryset(self) -> QuerySet[Booking]:
         """Return bookings belonging to the authenticated user."""
         return get_user_bookings(self.request.user)
+
+
+class CancelBookingView(APIView):
+    """POST /api/bookings/<booking_id>/cancel endpoint."""
+
+    permission_classes = [IsAuthenticated]
+
+    def post(self, request: Request, booking_id: int) -> Response:
+        """Cancel a booking owned by the authenticated user and restore seats."""
+        booking = cancel_booking(user=request.user, booking_id=booking_id)
+        return Response(BookingSerializer(booking).data, status=status.HTTP_200_OK)
