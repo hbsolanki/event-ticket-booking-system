@@ -74,7 +74,7 @@ describe('App routing', () => {
     })
     const { unmount: unmountUser } = renderApp('/admin')
     expect(screen.getByRole('heading', { name: /upcoming events/i })).toBeInTheDocument()
-    expect(screen.queryByRole('link', { name: /admin/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /^admin$/i })).not.toBeInTheDocument()
     unmountUser()
 
     useAuth.mockReturnValue({
@@ -85,7 +85,7 @@ describe('App routing', () => {
     })
     renderApp('/admin')
     expect(screen.getByRole('heading', { name: /manage events/i })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: /admin/i })).toHaveAttribute('href', '/admin')
+    expect(screen.getByRole('link', { name: /^admin$/i })).toHaveAttribute('href', '/admin')
   })
 
   it('redirects anonymous user from /profile to /login and renders ProfilePage for authenticated user', () => {

@@ -35,7 +35,7 @@ describe('Navbar', () => {
 
     renderNavbar()
 
-    expect(screen.queryByRole('link', { name: /admin/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /^admin$/i })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /logout/i }))
     expect(mockLogout).toHaveBeenCalledTimes(1)
     expect(screen.getByText('Login Screen')).toBeInTheDocument()
@@ -50,7 +50,7 @@ describe('Navbar', () => {
 
     renderNavbar()
 
-    expect(screen.getByRole('link', { name: /admin/i })).toHaveAttribute('href', '/admin')
+    expect(screen.getByRole('link', { name: /^admin$/i })).toHaveAttribute('href', '/admin')
   })
 
   it('shows user name linking to /profile and falls back to email when name is empty', () => {
