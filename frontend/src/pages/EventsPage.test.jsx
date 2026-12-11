@@ -8,6 +8,7 @@ import EventsPage from './EventsPage.jsx'
 vi.mock('../api/client.js', () => ({
   default: {
     get: vi.fn(),
+    post: vi.fn(),
   },
 }))
 
@@ -112,5 +113,62 @@ describe('EventsPage', () => {
 
     await user.click(screen.getByRole('button', { name: /next/i }))
     await waitFor(() => expect(screen.getByText('Page 2 Event')).toBeInTheDocument())
+  })
+
+  it('opens booking modal, confirms booking, shows success message, and reloads events', async () => {
+    const user = userEvent.setup()
+    client.get
+      .mockResolvedValueOnce({ data: { count: 1, results: [SAMPLE_EVENT] } })
+      .mockResolvedValueOnce({
+        data: { count: 1, results: [{ ...SAMPLE_EVENT, seats_available: 48 }] },
+      })
+    client.post.mockResolvedValueOnce({
+      data: { id: 99, event: SAMPLE_EVENT, tickets: 2, total_price: '1998.00', status: 'confirmed' },
+    })
+
+    renderEventsPage()
+    await waitFor(() => expect(screen.getByText('PyCon Summit')).toBeInTheDocument())
+
+    await user.click(screen.getByRole('button', { name: /^book$/i }))
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: /increase tickets/i }))
+    await user.click(screen.getByRole('button', { name: /confirm booking/i }))
+
+    expect(client.post).toHaveBeenCalledWith('/events/1/book', { tickets: 2 })
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+    expect(screen.getByText(/booked 2 ticket\(s\)/i)).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByText(/48 seats left/i)).toBeInTheDocument())
+  })
+
+  it('keeps booking modal open with server error and keeps sold-out/started buttons disabled', async () => {
+    const user = userEvent.setup()
+    client.get.mockResolvedValueOnce({
+      data: {
+        count: 3,
+        results: [
+          SAMPLE_EVENT,
+          { ...SAMPLE_EVENT, id: 2, name: 'Sold Out Show', is_sold_out: true, seats_available: 0 },
+          { ...SAMPLE_EVENT, id: 3, name: 'Started Show', has_started: true },
+        ],
+      },
+    })
+    client.post.mockRejectedValueOnce({
+      response: { status: 400, data: { tickets: ['Not enough seats available.'] } },
+    })
+
+    renderEventsPage()
+    await waitFor(() => expect(screen.getByText('PyCon Summit')).toBeInTheDocument())
+
+    expect(screen.getByRole('button', { name: /sold out/i })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /started/i })).toBeDisabled()
+
+    await user.click(screen.getByRole('button', { name: /^book$/i }))
+    await user.click(screen.getByRole('button', { name: /confirm booking/i }))
+
+    await waitFor(() =>
+      expect(screen.getByRole('dialog')).toBeInTheDocument(),
+    )
+    expect(screen.getByText('Not enough seats available.')).toBeInTheDocument()
   })
 })
