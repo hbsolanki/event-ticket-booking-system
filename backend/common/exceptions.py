@@ -6,10 +6,18 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import exception_handler
 
-from apps.bookings.exceptions import EventAlreadyStarted, InvalidTicketCount, SeatsUnavailable
+from apps.bookings.exceptions import (
+    BookingAlreadyCancelled,
+    EventAlreadyStarted,
+    InvalidTicketCount,
+    NotBookingOwner,
+    SeatsUnavailable,
+)
+from apps.bookings.models import Booking
 from apps.events.exceptions import EventHasStarted, InvalidSeatCount
 from apps.events.models import Event
 from common.constants import (
+    ERROR_BOOKING_NOT_FOUND,
     ERROR_EVENT_NOT_FOUND,
     ERROR_KEY_DETAIL,
     ERROR_KEY_SEATS,
@@ -22,7 +30,15 @@ _EXCEPTION_MAP: dict[type[Exception], tuple[int, str]] = {
     InvalidSeatCount: (status.HTTP_400_BAD_REQUEST, ERROR_KEY_SEATS),
     EventAlreadyStarted: (status.HTTP_400_BAD_REQUEST, ERROR_KEY_DETAIL),
     EventHasStarted: (status.HTTP_400_BAD_REQUEST, ERROR_KEY_DETAIL),
+    BookingAlreadyCancelled: (status.HTTP_400_BAD_REQUEST, ERROR_KEY_DETAIL),
+    NotBookingOwner: (status.HTTP_403_FORBIDDEN, ERROR_KEY_DETAIL),
     Event.DoesNotExist: (status.HTTP_404_NOT_FOUND, ERROR_KEY_DETAIL),
+    Booking.DoesNotExist: (status.HTTP_404_NOT_FOUND, ERROR_KEY_DETAIL),
+}
+
+_NOT_FOUND_MESSAGES: dict[type[Exception], str] = {
+    Event.DoesNotExist: ERROR_EVENT_NOT_FOUND,
+    Booking.DoesNotExist: ERROR_BOOKING_NOT_FOUND,
 }
 
 
@@ -37,7 +53,7 @@ def custom_exception_handler(exc: Exception, context: dict[str, Any]) -> Respons
         return None
 
     status_code, key = mapping
-    message = ERROR_EVENT_NOT_FOUND if isinstance(exc, Event.DoesNotExist) else str(exc)
+    message = _NOT_FOUND_MESSAGES.get(type(exc), str(exc))
     payload: dict[str, Any] = {
         key: [message] if key in (ERROR_KEY_TICKETS, ERROR_KEY_SEATS) else message
     }

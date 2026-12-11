@@ -1,9 +1,11 @@
 """Domain exceptions for the bookings app."""
 
 from apps.bookings.constants import (
+    ERROR_BOOKING_ALREADY_CANCELLED,
     ERROR_BOOKING_DEFAULT,
     ERROR_EVENT_ALREADY_STARTED,
     ERROR_INVALID_TICKET_COUNT,
+    ERROR_NOT_BOOKING_OWNER,
     ERROR_SEATS_UNAVAILABLE,
 )
 
@@ -31,6 +33,18 @@ class SeatsUnavailable(BookingError):
 
 
 class EventAlreadyStarted(BookingError):
-    """Raised when attempting to book an event that has already started."""
+    """Raised when attempting to book or cancel an event that has already started."""
 
     default_message = ERROR_EVENT_ALREADY_STARTED
+
+
+class NotBookingOwner(BookingError):
+    """Raised when a user tries to cancel another user's booking."""
+
+    default_message = ERROR_NOT_BOOKING_OWNER
+
+
+class BookingAlreadyCancelled(BookingError):
+    """Raised when attempting to cancel a booking that is already cancelled."""
+
+    default_message = ERROR_BOOKING_ALREADY_CANCELLED
