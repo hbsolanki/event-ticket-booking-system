@@ -4,8 +4,14 @@ from typing import Any
 
 from django.db import transaction
 
-from apps.bookings.constants import MIN_TICKETS_PER_BOOKING
-from apps.bookings.exceptions import EventAlreadyStarted, InvalidTicketCount, SeatsUnavailable
+from apps.bookings.constants import MIN_TICKETS_PER_BOOKING, BookingStatus
+from apps.bookings.exceptions import (
+    BookingAlreadyCancelled,
+    EventAlreadyStarted,
+    InvalidTicketCount,
+    NotBookingOwner,
+    SeatsUnavailable,
+)
 from apps.bookings.models import Booking
 from apps.events.models import Event
 
@@ -37,3 +43,23 @@ def book_tickets(*, user: Any, event_id: int, tickets: int) -> Booking:
             tickets=tickets,
             total_price=event.ticket_price * tickets,
         )
+
+
+def cancel_booking(*, user: Any, booking_id: int) -> Booking:
+    """Cancel a confirmed booking for an upcoming event and restore seats atomically."""
+    with transaction.atomic():
+        booking = Booking.objects.select_for_update().get(pk=booking_id)
+        if booking.user_id != user.id:
+            raise NotBookingOwner()
+
+        event = Event.objects.select_for_update().get(pk=booking.event_id)
+        if booking.status == BookingStatus.CANCELLED:
+            raise BookingAlreadyCancelled()
+        if event.has_started:
+            raise EventAlreadyStarted()
+
+        booking.status = BookingStatus.CANCELLED
+        event.seats_available += booking.tickets
+        event.save(update_fields=["seats_available"])
+        booking.save(update_fields=["status"])
+        return booking
