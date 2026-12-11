@@ -16,6 +16,7 @@ from apps.bookings.exceptions import (
 from apps.bookings.models import Booking
 from apps.events.exceptions import EventHasStarted, InvalidSeatCount
 from apps.events.models import Event
+from apps.users.exceptions import InvalidCurrentPassword, PasswordUnchanged
 from common.constants import (
     ERROR_BOOKING_NOT_FOUND,
     ERROR_EVENT_NOT_FOUND,
@@ -28,6 +29,8 @@ _EXCEPTION_MAP: dict[type[Exception], tuple[int, str]] = {
     InvalidTicketCount: (status.HTTP_400_BAD_REQUEST, ERROR_KEY_TICKETS),
     SeatsUnavailable: (status.HTTP_400_BAD_REQUEST, ERROR_KEY_TICKETS),
     InvalidSeatCount: (status.HTTP_400_BAD_REQUEST, ERROR_KEY_SEATS),
+    InvalidCurrentPassword: (status.HTTP_400_BAD_REQUEST, "current_password"),
+    PasswordUnchanged: (status.HTTP_400_BAD_REQUEST, "new_password"),
     EventAlreadyStarted: (status.HTTP_400_BAD_REQUEST, ERROR_KEY_DETAIL),
     EventHasStarted: (status.HTTP_400_BAD_REQUEST, ERROR_KEY_DETAIL),
     BookingAlreadyCancelled: (status.HTTP_400_BAD_REQUEST, ERROR_KEY_DETAIL),
@@ -55,6 +58,6 @@ def custom_exception_handler(exc: Exception, context: dict[str, Any]) -> Respons
     status_code, key = mapping
     message = _NOT_FOUND_MESSAGES.get(type(exc), str(exc))
     payload: dict[str, Any] = {
-        key: [message] if key in (ERROR_KEY_TICKETS, ERROR_KEY_SEATS) else message
+        key: message if key == ERROR_KEY_DETAIL else [message]
     }
     return Response(payload, status=status_code)

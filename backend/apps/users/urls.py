@@ -10,7 +10,7 @@ from apps.users.constants import (
     ROUTE_AUTH_REFRESH,
     ROUTE_AUTH_REGISTER,
 )
-from apps.users.views import MeView, RegisterView
+from apps.users.views import ChangePasswordView, MeView, RegisterView
 
 urlpatterns = [
     path("register", RegisterView.as_view(), name=ROUTE_AUTH_REGISTER),
@@ -25,4 +25,5 @@ urlpatterns = [
         name=ROUTE_AUTH_REFRESH,
     ),
     path("me", MeView.as_view(), name=ROUTE_AUTH_ME),
+    path("change-password", ChangePasswordView.as_view(), name="auth-change-password"),
 ]
