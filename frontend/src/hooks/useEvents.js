@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { fetchEvents } from '../api/eventsApi.js'
+import { EVENT_MESSAGES, EVENTS_PAGE_SIZE } from '../constants.js'
 
-export function useEvents(pageSize = 9) {
+/** Manage paginated events, filter state, loading/error states, and stale-response cancellation. */
+export function useEvents(pageSize = EVENTS_PAGE_SIZE) {
   const [events, setEvents] = useState([])
   const [count, setCount] = useState(0)
   const [page, setPage] = useState(1)
@@ -37,7 +39,7 @@ export function useEvents(pageSize = 9) {
         if (err?.response?.status === 400 && typeof err.response.data === 'object') {
           setFieldErrors(err.response.data)
         } else {
-          setError('Failed to load events. Please try again.')
+          setError(EVENT_MESSAGES.LOAD_FAILED)
         }
       })
       .finally(() => {

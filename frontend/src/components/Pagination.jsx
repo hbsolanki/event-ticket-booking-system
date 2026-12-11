@@ -1,4 +1,12 @@
-export default function Pagination({ page, totalCount, pageSize = 9, onPageChange }) {
+import { EVENTS_PAGE_SIZE } from '../constants.js'
+
+/** Render Previous/Next pagination controls when more than one page exists. */
+export default function Pagination({
+  page,
+  totalCount,
+  pageSize = EVENTS_PAGE_SIZE,
+  onPageChange,
+}) {
   const totalPages = Math.ceil(totalCount / pageSize)
   if (totalPages <= 1) {
     return null

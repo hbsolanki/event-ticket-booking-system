@@ -3,10 +3,10 @@ import EventFilters from '../components/EventFilters.jsx'
 import EventGridSkeleton from '../components/EventGridSkeleton.jsx'
 import Navbar from '../components/Navbar.jsx'
 import Pagination from '../components/Pagination.jsx'
+import { EVENT_MESSAGES, EVENTS_PAGE_SIZE } from '../constants.js'
 import { useEvents } from '../hooks/useEvents.js'
 
-const PAGE_SIZE = 9
-
+/** Events discovery dashboard with search filters, loading skeleton, and pagination. */
 export default function EventsPage() {
   const {
     events,
@@ -19,7 +19,7 @@ export default function EventsPage() {
     applyFilters,
     resetFilters,
     reload,
-  } = useEvents(PAGE_SIZE)
+  } = useEvents(EVENTS_PAGE_SIZE)
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -53,7 +53,7 @@ export default function EventsPage() {
 
         {!loading && !error && events.length === 0 && (
           <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
-            <p className="text-sm text-slate-600">No events match your filters.</p>
+            <p className="text-sm text-slate-600">{EVENT_MESSAGES.EMPTY}</p>
             <button
               type="button"
               onClick={resetFilters}
@@ -74,7 +74,7 @@ export default function EventsPage() {
             <Pagination
               page={page}
               totalCount={count}
-              pageSize={PAGE_SIZE}
+              pageSize={EVENTS_PAGE_SIZE}
               onPageChange={setPage}
             />
           </>

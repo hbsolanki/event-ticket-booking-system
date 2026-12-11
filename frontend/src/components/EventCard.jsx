@@ -1,4 +1,5 @@
 import { Calendar, MapPin, Ticket } from 'lucide-react'
+import { EVENT_MESSAGES, LOW_SEAT_THRESHOLD } from '../constants.js'
 import { categoryLabel, formatDateTime, formatPrice } from '../utils/formatters.js'
 
 const CATEGORY_STYLES = {
@@ -8,6 +9,7 @@ const CATEGORY_STYLES = {
   theatre: 'bg-amber-100 text-amber-800',
 }
 
+/** Display a single event summary card with availability status and book action. */
 export default function EventCard({ event, onBook }) {
   const isDisabled = event.is_sold_out || event.has_started
   let buttonLabel = 'Book'
@@ -17,7 +19,10 @@ export default function EventCard({ event, onBook }) {
     buttonLabel = 'Started'
   }
 
-  const showFewSeatsHint = !event.is_sold_out && event.seats_available > 0 && event.seats_available <= 10
+  const showFewSeatsHint =
+    !event.is_sold_out &&
+    event.seats_available > 0 &&
+    event.seats_available <= LOW_SEAT_THRESHOLD
   const badgeClass = CATEGORY_STYLES[event.category] || 'bg-slate-100 text-slate-800'
 
   return (
@@ -48,7 +53,7 @@ export default function EventCard({ event, onBook }) {
         </div>
 
         {showFewSeatsHint && (
-          <p className="mt-2 text-xs font-medium text-amber-700">Few seats left</p>
+          <p className="mt-2 text-xs font-medium text-amber-700">{EVENT_MESSAGES.FEW_SEATS}</p>
         )}
       </div>
 

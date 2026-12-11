@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { EVENT_CATEGORIES, EVENT_MESSAGES } from '../constants.js'
 
 const INITIAL_FILTERS = {
   name: '',
@@ -10,14 +11,12 @@ const INITIAL_FILTERS = {
   max_price: '',
 }
 
-const CATEGORIES = [
-  { value: '', label: 'All' },
-  { value: 'concert', label: 'Concert' },
-  { value: 'conference', label: 'Conference' },
-  { value: 'sports', label: 'Sports' },
-  { value: 'theatre', label: 'Theatre' },
-]
+const CATEGORY_OPTIONS = [{ value: '', label: 'All' }, ...EVENT_CATEGORIES]
 
+const INPUT_CLASS =
+  'mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200'
+
+/** Render event search filter controls with client-side range validation. */
 export default function EventFilters({ onApply, onReset, serverErrors = {} }) {
   const [values, setValues] = useState(INITIAL_FILTERS)
   const [errors, setErrors] = useState({})
@@ -30,11 +29,11 @@ export default function EventFilters({ onApply, onReset, serverErrors = {} }) {
     const next = {}
     if (values.min_price !== '' && values.max_price !== '') {
       if (Number(values.min_price) > Number(values.max_price)) {
-        next.min_price = 'Min price cannot exceed max price'
+        next.min_price = EVENT_MESSAGES.MIN_MAX_PRICE_ERROR
       }
     }
     if (values.date_from && values.date_to && values.date_from > values.date_to) {
-      next.date_from = 'Date from cannot be after date to'
+      next.date_from = EVENT_MESSAGES.DATE_RANGE_ERROR
     }
     setErrors(next)
     return Object.keys(next).length === 0
@@ -84,7 +83,7 @@ export default function EventFilters({ onApply, onReset, serverErrors = {} }) {
             value={values.name}
             onChange={(e) => updateField('name', e.target.value)}
             placeholder="Search name..."
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            className={INPUT_CLASS}
           />
         </div>
 
@@ -98,7 +97,7 @@ export default function EventFilters({ onApply, onReset, serverErrors = {} }) {
             value={values.venue}
             onChange={(e) => updateField('venue', e.target.value)}
             placeholder="Search venue..."
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            className={INPUT_CLASS}
           />
         </div>
 
@@ -110,9 +109,9 @@ export default function EventFilters({ onApply, onReset, serverErrors = {} }) {
             id="filter-category"
             value={values.category}
             onChange={(e) => updateField('category', e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            className={`${INPUT_CLASS} bg-white`}
           >
-            {CATEGORIES.map((cat) => (
+            {CATEGORY_OPTIONS.map((cat) => (
               <option key={cat.value} value={cat.value}>
                 {cat.label}
               </option>
@@ -130,7 +129,7 @@ export default function EventFilters({ onApply, onReset, serverErrors = {} }) {
               type="number"
               value={values.min_price}
               onChange={(e) => updateField('min_price', e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              className={INPUT_CLASS}
             />
             {fieldError('min_price') && (
               <p className="mt-1 text-xs text-red-600">{fieldError('min_price')}</p>
@@ -145,7 +144,7 @@ export default function EventFilters({ onApply, onReset, serverErrors = {} }) {
               type="number"
               value={values.max_price}
               onChange={(e) => updateField('max_price', e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+              className={INPUT_CLASS}
             />
           </div>
         </div>
@@ -159,7 +158,7 @@ export default function EventFilters({ onApply, onReset, serverErrors = {} }) {
             type="date"
             value={values.date_from}
             onChange={(e) => updateField('date_from', e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            className={INPUT_CLASS}
           />
           {fieldError('date_from') && (
             <p className="mt-1 text-xs text-red-600">{fieldError('date_from')}</p>
@@ -175,7 +174,7 @@ export default function EventFilters({ onApply, onReset, serverErrors = {} }) {
             type="date"
             value={values.date_to}
             onChange={(e) => updateField('date_to', e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
+            className={INPUT_CLASS}
           />
         </div>
 

@@ -1,5 +1,7 @@
+import { API_ENDPOINTS, EVENTS_PAGE_SIZE } from '../constants.js'
 import client from './client.js'
 
+/** Remove empty, null, or undefined filter entries. */
 function cleanFilters(filters = {}) {
   const cleaned = {}
   for (const [key, value] of Object.entries(filters)) {
@@ -10,22 +12,33 @@ function cleanFilters(filters = {}) {
   return cleaned
 }
 
-export async function listEvents({ page = 1, pageSize = 9 } = {}) {
-  const response = await client.get('/events', {
+/** Fetch paginated upcoming events without filters. */
+export async function listEvents({ page = 1, pageSize = EVENTS_PAGE_SIZE } = {}) {
+  const response = await client.get(API_ENDPOINTS.EVENTS, {
     params: { page, page_size: pageSize },
   })
   return response.data
 }
 
-export async function searchEvents({ filters = {}, page = 1, pageSize = 9 } = {}) {
+/** Search upcoming events with non-empty filter parameters. */
+export async function searchEvents({
+  filters = {},
+  page = 1,
+  pageSize = EVENTS_PAGE_SIZE,
+} = {}) {
   const cleaned = cleanFilters(filters)
-  const response = await client.get('/events/search', {
+  const response = await client.get(API_ENDPOINTS.EVENT_SEARCH, {
     params: { ...cleaned, page, page_size: pageSize },
   })
   return response.data
 }
 
-export async function fetchEvents({ filters = {}, page = 1, pageSize = 9 } = {}) {
+/** Fetch events using /events/search when filters exist, otherwise /events. */
+export async function fetchEvents({
+  filters = {},
+  page = 1,
+  pageSize = EVENTS_PAGE_SIZE,
+} = {}) {
   const cleaned = cleanFilters(filters)
   if (Object.keys(cleaned).length > 0) {
     return searchEvents({ filters: cleaned, page, pageSize })

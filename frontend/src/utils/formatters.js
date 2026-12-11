@@ -1,9 +1,4 @@
-const CATEGORY_LABELS = {
-  concert: 'Concert',
-  conference: 'Conference',
-  sports: 'Sports',
-  theatre: 'Theatre',
-}
+import { EVENT_CATEGORY_LABELS } from '../constants.js'
 
 const priceFormatter = new Intl.NumberFormat('en-IN', {
   style: 'currency',
@@ -17,14 +12,17 @@ const dateTimeFormatter = new Intl.DateTimeFormat('en-IN', {
   timeStyle: 'short',
 })
 
+/** Format a numeric or decimal-string price in INR using the en-IN locale. */
 export function formatPrice(value) {
   return priceFormatter.format(Number(value))
 }
 
+/** Format an ISO timestamp into a readable local date and time string. */
 export function formatDateTime(isoString) {
   return dateTimeFormatter.format(new Date(isoString))
 }
 
+/** Return the human-readable label for an event category. */
 export function categoryLabel(category) {
-  return CATEGORY_LABELS[category] || category
+  return EVENT_CATEGORY_LABELS[category] || category
 }

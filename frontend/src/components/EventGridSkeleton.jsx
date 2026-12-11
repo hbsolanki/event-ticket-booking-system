@@ -1,3 +1,4 @@
+/** Render loading placeholder cards for the events grid. */
 export default function EventGridSkeleton({ count = 6 }) {
   return (
     <div
