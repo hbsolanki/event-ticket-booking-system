@@ -30,6 +30,7 @@ env/
 .coverage.*
 htmlcov/
 coverage.xml
+coverage/
 
 # Ruff
 .ruff_cache/
@@ -44,6 +45,7 @@ dist-ssr/
 # Environment variables
 .env
 .env.*
+frontend/.env
 !.env.example
 
 # SQLite
