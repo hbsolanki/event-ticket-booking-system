@@ -19,6 +19,8 @@ export const API_ENDPOINTS = {
   REGISTER: '/auth/register',
   REFRESH: '/auth/refresh',
   ME: '/auth/me',
+  EVENTS: '/events',
+  EVENT_SEARCH: '/events/search',
 }
 
 /** Validation and error messages used across auth forms. */
@@ -34,3 +36,28 @@ export const AUTH_MESSAGES = {
 
 export const MIN_PASSWORD_LENGTH = 8
 export const USER_ROLE_ADMIN = 'admin'
+
+/** Events dashboard pagination and threshold constants. */
+export const EVENTS_PAGE_SIZE = 9
+export const LOW_SEAT_THRESHOLD = 10
+
+/** Supported event categories and display labels. */
+export const EVENT_CATEGORIES = [
+  { value: 'concert', label: 'Concert' },
+  { value: 'conference', label: 'Conference' },
+  { value: 'sports', label: 'Sports' },
+  { value: 'theatre', label: 'Theatre' },
+]
+
+export const EVENT_CATEGORY_LABELS = Object.fromEntries(
+  EVENT_CATEGORIES.map((category) => [category.value, category.label]),
+)
+
+/** User-facing messages for the events dashboard and filters. */
+export const EVENT_MESSAGES = {
+  LOAD_FAILED: 'Failed to load events. Please try again.',
+  EMPTY: 'No events match your filters.',
+  FEW_SEATS: 'Few seats left',
+  MIN_MAX_PRICE_ERROR: 'Min price cannot exceed max price',
+  DATE_RANGE_ERROR: 'Date from cannot be after date to',
+}
