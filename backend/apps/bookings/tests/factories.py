@@ -1,7 +1,5 @@
 """Factories for booking tests."""
 
-from decimal import Decimal
-
 import factory
 
 from apps.bookings.models import Booking
