@@ -10,10 +10,16 @@ from apps.bookings.models import Booking
 from apps.events.models import Event
 
 
+def _validate_ticket_count(tickets: int) -> None:
+    """Validate that tickets is a real integer (not bool) and >= 1."""
+    is_valid_int = isinstance(tickets, int) and not isinstance(tickets, bool)
+    if not is_valid_int or tickets < MIN_TICKETS_PER_BOOKING:
+        raise InvalidTicketCount()
+
+
 def book_tickets(*, user: Any, event_id: int, tickets: int) -> Booking:
     """Book tickets for an upcoming event atomically and snapshot the total price."""
-    if isinstance(tickets, bool) or not isinstance(tickets, int) or tickets < MIN_TICKETS_PER_BOOKING:
-        raise InvalidTicketCount()
+    _validate_ticket_count(tickets)
 
     with transaction.atomic():
         event = Event.objects.select_for_update().get(pk=event_id)
