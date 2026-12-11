@@ -130,5 +130,8 @@ describe('MyBookingsPage', () => {
     await user.click(screen.getByRole('button', { name: /confirm cancel/i }))
 
     await waitFor(() => expect(screen.getByText('Event already started.')).toBeInTheDocument())
+
+    await user.click(screen.getByRole('button', { name: /dismiss/i }))
+    expect(screen.queryByText('Event already started.')).not.toBeInTheDocument()
   })
 })

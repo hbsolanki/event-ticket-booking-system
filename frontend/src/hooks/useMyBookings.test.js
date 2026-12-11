@@ -98,4 +98,42 @@ describe('useMyBookings', () => {
     expect(outcome).toEqual({ ok: false, error: 'Already cancelled.' })
     expect(result.current.bookings[0].status).toBe('cancelled')
   })
+
+  it('ignores stale errors when an older request fails after a newer one', async () => {
+    let rejectFirst
+    let resolveSecond
+    client.get
+      .mockImplementationOnce(() => new Promise((_, reject) => { rejectFirst = reject }))
+      .mockImplementationOnce(() => new Promise((resolve) => { resolveSecond = resolve }))
+
+    const { result } = renderHook(() => useMyBookings())
+    act(() => result.current.setPage(2))
+
+    await act(async () => {
+      resolveSecond({ data: { count: 1, results: [BOOKING_1] } })
+    })
+    await waitFor(() => expect(result.current.loading).toBe(false))
+
+    await act(async () => {
+      rejectFirst(new Error('Stale failure'))
+    })
+    expect(result.current.error).toBe('')
+    expect(result.current.bookings).toEqual([BOOKING_1])
+  })
+
+  it('uses fallback values for empty response and network error on cancel', async () => {
+    client.get.mockResolvedValueOnce({ data: {} })
+    client.post.mockRejectedValueOnce(new Error('Network error'))
+
+    const { result } = renderHook(() => useMyBookings())
+    await waitFor(() => expect(result.current.loading).toBe(false))
+    expect(result.current.bookings).toEqual([])
+    expect(result.current.count).toBe(0)
+
+    let outcome
+    await act(async () => {
+      outcome = await result.current.cancel(BOOKING_1)
+    })
+    expect(outcome).toEqual({ ok: false, error: 'Unable to cancel booking. Please try again.' })
+  })
 })

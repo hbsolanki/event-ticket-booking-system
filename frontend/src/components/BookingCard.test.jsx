@@ -62,4 +62,17 @@ describe('BookingCard', () => {
 
     expect(screen.queryByRole('button', { name: /cancel/i })).not.toBeInTheDocument()
   })
+
+  it('closes cancel confirmation when Keep is clicked without calling onCancel', async () => {
+    const user = userEvent.setup()
+    const onCancel = vi.fn()
+
+    render(<BookingCard booking={CONFIRMED_FUTURE_BOOKING} onCancel={onCancel} />)
+
+    await user.click(screen.getByRole('button', { name: /cancel booking/i }))
+    await user.click(screen.getByRole('button', { name: /keep/i }))
+
+    expect(onCancel).not.toHaveBeenCalled()
+    expect(screen.getByRole('button', { name: /cancel booking/i })).toBeInTheDocument()
+  })
 })

@@ -171,4 +171,50 @@ describe('EventsPage', () => {
     )
     expect(screen.getByText('Not enough seats available.')).toBeInTheDocument()
   })
+
+  it('closes modal on Cancel and allows dismissing the booking success banner', async () => {
+    const user = userEvent.setup()
+    client.get
+      .mockResolvedValueOnce({ data: { count: 1, results: [SAMPLE_EVENT] } })
+      .mockResolvedValueOnce({ data: { count: 1, results: [SAMPLE_EVENT] } })
+    client.post.mockResolvedValueOnce({
+      data: { id: 100, event: SAMPLE_EVENT, tickets: 1, total_price: '999.00', status: 'confirmed' },
+    })
+
+    renderEventsPage()
+    await waitFor(() => expect(screen.getByText('PyCon Summit')).toBeInTheDocument())
+
+    await user.click(screen.getByRole('button', { name: /^book$/i }))
+    expect(screen.getByRole('dialog')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /cancel/i }))
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(client.post).not.toHaveBeenCalled()
+
+    await user.click(screen.getByRole('button', { name: /^book$/i }))
+    await user.click(screen.getByRole('button', { name: /confirm booking/i }))
+    await waitFor(() => expect(screen.getByText(/booked 1 ticket\(s\)/i)).toBeInTheDocument())
+
+    await user.click(screen.getByRole('button', { name: /dismiss/i }))
+    expect(screen.queryByText(/booked 1 ticket\(s\)/i)).not.toBeInTheDocument()
+  })
+
+  it('displays detail or fallback error in booking modal on non-field failure', async () => {
+    const user = userEvent.setup()
+    client.get.mockResolvedValueOnce({ data: { count: 1, results: [SAMPLE_EVENT] } })
+    client.post
+      .mockRejectedValueOnce({ response: { status: 400, data: { detail: 'Event has started.' } } })
+      .mockRejectedValueOnce(new Error('Network error'))
+
+    renderEventsPage()
+    await waitFor(() => expect(screen.getByText('PyCon Summit')).toBeInTheDocument())
+
+    await user.click(screen.getByRole('button', { name: /^book$/i }))
+    await user.click(screen.getByRole('button', { name: /confirm booking/i }))
+    await waitFor(() => expect(screen.getByText('Event has started.')).toBeInTheDocument())
+
+    await user.click(screen.getByRole('button', { name: /confirm booking/i }))
+    await waitFor(() =>
+      expect(screen.getByText(/booking failed\. please try again\./i)).toBeInTheDocument(),
+    )
+  })
 })
