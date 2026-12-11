@@ -1,5 +1,6 @@
 """Thin API views for user authentication."""
 
+from drf_spectacular.utils import extend_schema
 from rest_framework import status
 from rest_framework.permissions import AllowAny
 from rest_framework.request import Request
@@ -14,6 +15,12 @@ class RegisterView(APIView):
 
     permission_classes = [AllowAny]
 
+    @extend_schema(
+        tags=["Auth"],
+        summary="Register a new user",
+        request=RegisterSerializer,
+        responses={201: RegisterSerializer},
+    )
     def post(self, request: Request) -> Response:
         """Validate registration input and return the created user summary."""
         serializer = RegisterSerializer(data=request.data)
