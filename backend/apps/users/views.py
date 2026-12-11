@@ -7,6 +7,7 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
+from apps.users.constants import AUTH_SCHEMA_TAG
 from apps.users.models import User
 from apps.users.serializers import RegisterSerializer, UserSerializer
 
@@ -17,7 +18,7 @@ class RegisterView(APIView):
     permission_classes = [AllowAny]
 
     @extend_schema(
-        tags=["Auth"],
+        tags=[AUTH_SCHEMA_TAG],
         summary="Register a new user",
         request=RegisterSerializer,
         responses={201: RegisterSerializer},
@@ -30,7 +31,7 @@ class RegisterView(APIView):
         return Response(serializer.data, status=status.HTTP_201_CREATED)
 
 
-@extend_schema(tags=["Auth"], summary="Get current authenticated user")
+@extend_schema(tags=[AUTH_SCHEMA_TAG], summary="Get current authenticated user")
 class MeView(generics.RetrieveAPIView):
     """Return the currently authenticated user's profile."""
 

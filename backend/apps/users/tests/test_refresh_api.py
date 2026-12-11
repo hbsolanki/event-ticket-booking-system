@@ -26,9 +26,7 @@ class TestRefreshAPI:
 
     def test_invalid_refresh_token_returns_401(self, anon_client: APIClient) -> None:
         """Invalid refresh token returns 401."""
-        response = anon_client.post(
-            REFRESH_URL, data={"refresh": "not-a-valid-jwt"}, format="json"
-        )
+        response = anon_client.post(REFRESH_URL, data={"refresh": "not-a-valid-jwt"}, format="json")
         assert response.status_code == status.HTTP_401_UNAUTHORIZED
 
     def test_missing_refresh_token_returns_400(self, anon_client: APIClient) -> None:
