@@ -9,6 +9,7 @@ export default function BookingCard({ booking, onCancel }) {
   const [confirming, setConfirming] = useState(false)
   const isCancelled = booking.status === BOOKING_STATUS.CANCELLED
   const cancellable = canCancel(booking)
+  const event = booking?.event && typeof booking.event === 'object' ? booking.event : null
 
   const badgeClass = isCancelled
     ? 'bg-slate-100 text-slate-600'
@@ -22,19 +23,19 @@ export default function BookingCard({ booking, onCancel }) {
           <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${badgeClass}`}>
             {badgeLabel}
           </span>
-          <span className="font-mono text-xs text-slate-400">{booking.event.code}</span>
+          <span className="font-mono text-xs text-slate-400">{event?.code ?? ''}</span>
         </div>
 
-        <h2 className="text-lg font-bold text-slate-900">{booking.event.name}</h2>
+        <h2 className="text-lg font-bold text-slate-900">{event?.name ?? 'Event'}</h2>
 
         <div className="mt-3 space-y-1.5 text-sm text-slate-600">
           <p className="flex items-center gap-2">
             <MapPin className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-            <span>{booking.event.venue}</span>
+            <span>{event?.venue ?? ''}</span>
           </p>
           <p className="flex items-center gap-2">
             <Calendar className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
-            <span>{formatDateTime(booking.event.starts_at)}</span>
+            <span>{event?.starts_at ? formatDateTime(event.starts_at) : ''}</span>
           </p>
           <p className="flex items-center gap-2">
             <Ticket className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />

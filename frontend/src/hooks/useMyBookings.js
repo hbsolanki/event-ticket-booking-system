@@ -59,7 +59,11 @@ export function useMyBookings() {
   const cancel = useCallback(async (booking) => {
     try {
       const updated = await cancelBooking(booking.id)
-      setBookings((prev) => prev.map((item) => (item.id === booking.id ? updated : item)))
+      setBookings((prev) =>
+        prev.map((item) =>
+          item.id === booking.id ? { ...item, status: updated.status } : item,
+        ),
+      )
       return { ok: true }
     } catch (err) {
       const msg = err?.response?.data?.detail || BOOKING_MESSAGES.CANCEL_FAILED
