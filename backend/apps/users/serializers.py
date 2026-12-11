@@ -4,7 +4,7 @@ from typing import Any
 
 from rest_framework import serializers
 
-from apps.users.constants import MIN_PASSWORD_LENGTH
+from apps.users.constants import MAX_NAME_LENGTH, MIN_PASSWORD_LENGTH
 from apps.users.models import User
 from apps.users.services import register_user
 
@@ -46,3 +46,27 @@ class UserSerializer(serializers.ModelSerializer):
         model = User
         fields = ("id", "email", "name", "role")
         read_only_fields = fields
+
+
+class ProfileUpdateSerializer(serializers.ModelSerializer):
+    """Serializer for updating the authenticated user's display name."""
+
+    name = serializers.CharField(
+        max_length=MAX_NAME_LENGTH,
+        allow_blank=False,
+        trim_whitespace=True,
+    )
+
+    class Meta:
+        """Serializer metadata."""
+
+        model = User
+        fields = ("id", "email", "name", "role")
+        read_only_fields = ("id", "email", "role")
+
+
+class ChangePasswordSerializer(serializers.Serializer):
+    """Serializer for validating a password change request."""
+
+    current_password = serializers.CharField(write_only=True)
+    new_password = serializers.CharField(write_only=True, min_length=MIN_PASSWORD_LENGTH)
