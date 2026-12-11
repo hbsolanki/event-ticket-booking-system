@@ -97,9 +97,7 @@ class TestAddSeatsAPI:
         event.refresh_from_db()
         assert event.seats_available == 20
 
-    def test_started_event_returns_400_under_detail(
-        self, admin_api_client: APIClient
-    ) -> None:
+    def test_started_event_returns_400_under_detail(self, admin_api_client: APIClient) -> None:
         """Adding seats to an already-started event returns 400 under 'detail'."""
         event = EventFactory(
             starts_at=timezone.now() - timedelta(hours=1),

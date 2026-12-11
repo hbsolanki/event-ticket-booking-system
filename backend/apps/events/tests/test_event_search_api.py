@@ -214,9 +214,7 @@ class TestEventSearchAPI:
         assert len(page2.data["results"]) == 2
         assert all(item["category"] == "concert" for item in page2.data["results"])
 
-    def test_no_matching_events_returns_200_empty_results(
-        self, user_api_client: APIClient
-    ) -> None:
+    def test_no_matching_events_returns_200_empty_results(self, user_api_client: APIClient) -> None:
         """No matches returns 200 with count=0 and empty results list."""
         EventFactory(name="Rock Concert")
         response = user_api_client.get(SEARCH_URL, data={"name": "nonexistent-xyz"})

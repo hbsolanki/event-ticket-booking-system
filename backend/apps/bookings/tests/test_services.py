@@ -58,9 +58,7 @@ class TestBookTicketsService:
         assert event.is_sold_out is True
 
     @pytest.mark.parametrize("bad_tickets", [0, -1, -5, 1.5, "2", True, False])
-    def test_invalid_ticket_count_raises_and_changes_nothing(
-        self, bad_tickets: object
-    ) -> None:
+    def test_invalid_ticket_count_raises_and_changes_nothing(self, bad_tickets: object) -> None:
         """Non-positive or non-int (including bool) ticket counts raise InvalidTicketCount."""
         user = UserFactory()
         event = EventFactory(seats_available=10)
