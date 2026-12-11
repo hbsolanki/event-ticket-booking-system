@@ -22,3 +22,17 @@ MAX_CATEGORY_LENGTH = 20
 TICKET_PRICE_MAX_DIGITS = 10
 TICKET_PRICE_DECIMAL_PLACES = 2
 MIN_TICKET_PRICE = Decimal("0.00")
+
+FILTER_PARAM_NAME = "name"
+FILTER_PARAM_VENUE = "venue"
+FILTER_PARAM_CATEGORY = "category"
+FILTER_PARAM_DATE_FROM = "date_from"
+FILTER_PARAM_DATE_TO = "date_to"
+FILTER_PARAM_MIN_PRICE = "min_price"
+FILTER_PARAM_MAX_PRICE = "max_price"
+
+ERROR_DUPLICATE_CODE = "An event with this code already exists."
+ERROR_NEGATIVE_PRICE = "Ticket price cannot be negative."
+ERROR_PAST_START_TIME = "Event start time must be in the future."
+ERROR_DATE_RANGE_INVALID = "date_from cannot be later than date_to."
+ERROR_PRICE_RANGE_INVALID = "min_price cannot be greater than max_price."

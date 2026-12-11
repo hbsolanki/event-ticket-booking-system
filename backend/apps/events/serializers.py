@@ -6,7 +6,12 @@ from decimal import Decimal
 from django.utils import timezone
 from rest_framework import serializers
 
-from apps.events.constants import MIN_TICKET_PRICE
+from apps.events.constants import (
+    ERROR_DUPLICATE_CODE,
+    ERROR_NEGATIVE_PRICE,
+    ERROR_PAST_START_TIME,
+    MIN_TICKET_PRICE,
+)
 from apps.events.models import Event
 
 
@@ -47,17 +52,17 @@ class EventSerializer(serializers.ModelSerializer):
         if self.instance is not None:
             queryset = queryset.exclude(pk=self.instance.pk)
         if queryset.exists():
-            raise serializers.ValidationError("An event with this code already exists.")
+            raise serializers.ValidationError(ERROR_DUPLICATE_CODE)
         return normalized
 
     def validate_ticket_price(self, value: Decimal) -> Decimal:
         """Ensure ticket_price is non-negative."""
         if value < MIN_TICKET_PRICE:
-            raise serializers.ValidationError("Ticket price cannot be negative.")
+            raise serializers.ValidationError(ERROR_NEGATIVE_PRICE)
         return value
 
     def validate_starts_at(self, value: datetime) -> datetime:
         """Reject past start times when creating a new event."""
         if self.instance is None and value <= timezone.now():
-            raise serializers.ValidationError("Event start time must be in the future.")
+            raise serializers.ValidationError(ERROR_PAST_START_TIME)
         return value
