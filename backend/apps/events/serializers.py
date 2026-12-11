@@ -10,6 +10,7 @@ from apps.events.constants import (
     ERROR_DUPLICATE_CODE,
     ERROR_NEGATIVE_PRICE,
     ERROR_PAST_START_TIME,
+    MIN_SEATS_TO_ADD,
     MIN_TICKET_PRICE,
 )
 from apps.events.models import Event
@@ -66,3 +67,9 @@ class EventSerializer(serializers.ModelSerializer):
         if self.instance is None and value <= timezone.now():
             raise serializers.ValidationError(ERROR_PAST_START_TIME)
         return value
+
+
+class AddSeatsSerializer(serializers.Serializer):
+    """Input serializer for adding seats to an event."""
+
+    seats = serializers.IntegerField(min_value=MIN_SEATS_TO_ADD)

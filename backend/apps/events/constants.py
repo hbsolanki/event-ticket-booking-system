@@ -22,6 +22,7 @@ MAX_CATEGORY_LENGTH = 20
 TICKET_PRICE_MAX_DIGITS = 10
 TICKET_PRICE_DECIMAL_PLACES = 2
 MIN_TICKET_PRICE = Decimal("0.00")
+MIN_SEATS_TO_ADD = 1
 
 FILTER_PARAM_NAME = "name"
 FILTER_PARAM_VENUE = "venue"
@@ -36,3 +37,6 @@ ERROR_NEGATIVE_PRICE = "Ticket price cannot be negative."
 ERROR_PAST_START_TIME = "Event start time must be in the future."
 ERROR_DATE_RANGE_INVALID = "date_from cannot be later than date_to."
 ERROR_PRICE_RANGE_INVALID = "min_price cannot be greater than max_price."
+ERROR_EVENT_DEFAULT = "An event error occurred."
+ERROR_INVALID_SEAT_COUNT = "Seats must be a positive integer."
+ERROR_EVENT_HAS_STARTED = "Cannot add seats to an event that has already started."

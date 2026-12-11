@@ -13,30 +13,20 @@ from apps.bookings.exceptions import (
     SeatsUnavailable,
 )
 from apps.bookings.models import Booking
-from apps.events.models import Event
-
-
-def _validate_ticket_count(tickets: int) -> None:
-    """Validate that tickets is a real integer (not bool) and >= 1."""
-    is_valid_int = isinstance(tickets, int) and not isinstance(tickets, bool)
-    if not is_valid_int or tickets < MIN_TICKETS_PER_BOOKING:
-        raise InvalidTicketCount()
-
-
-def _lock_upcoming_event(event_id: int) -> Event:
-    """Lock the Event row for update and ensure the event has not started."""
-    event = Event.objects.select_for_update().get(pk=event_id)
-    if event.has_started:
-        raise EventAlreadyStarted()
-    return event
+from apps.events.services import lock_upcoming_event
+from common.validators import validate_positive_int
 
 
 def book_tickets(*, user: Any, event_id: int, tickets: int) -> Booking:
     """Book tickets for an upcoming event atomically and snapshot the total price."""
-    _validate_ticket_count(tickets)
+    validate_positive_int(
+        tickets,
+        min_value=MIN_TICKETS_PER_BOOKING,
+        exception_cls=InvalidTicketCount,
+    )
 
     with transaction.atomic():
-        event = _lock_upcoming_event(event_id)
+        event = lock_upcoming_event(event_id, started_exc=EventAlreadyStarted)
         if tickets > event.seats_available:
             raise SeatsUnavailable()
 
@@ -60,7 +50,7 @@ def cancel_booking(*, user: Any, booking_id: int) -> Booking:
         if booking.status == BookingStatus.CANCELLED:
             raise BookingAlreadyCancelled()
 
-        event = _lock_upcoming_event(booking.event_id)
+        event = lock_upcoming_event(booking.event_id, started_exc=EventAlreadyStarted)
         booking.status = BookingStatus.CANCELLED
         event.seats_available += booking.tickets
         event.save(update_fields=["seats_available"])
