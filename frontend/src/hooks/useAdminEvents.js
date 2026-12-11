@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react'
 import { addSeats, createEvent, deleteEvent, updateEvent } from '../api/adminEventsApi.js'
 import { listEvents } from '../api/eventsApi.js'
-import { EVENTS_PAGE_SIZE } from '../constants.js'
+import { ADMIN_EVENT_MESSAGES, EVENT_MESSAGES, EVENTS_PAGE_SIZE } from '../constants.js'
 import { useLatestRequest } from './useLatestRequest.js'
 
+/** Manage admin event listing, pagination, and CRUD/add-seats mutations. */
 export function useAdminEvents(pageSize = EVENTS_PAGE_SIZE) {
   const [events, setEvents] = useState([])
   const [count, setCount] = useState(0)
@@ -34,7 +35,7 @@ export function useAdminEvents(pageSize = EVENTS_PAGE_SIZE) {
         if (!isLatest(currentId)) {
           return
         }
-        setError('Failed to load events. Please try again.')
+        setError(EVENT_MESSAGES.LOAD_FAILED)
       })
       .finally(() => {
         if (isLatest(currentId)) {
@@ -84,25 +85,26 @@ export function useAdminEvents(pageSize = EVENTS_PAGE_SIZE) {
   }
 
   const create = useCallback(
-    (payload) => runMutation(() => createEvent(payload), 'Failed to create event.'),
+    (payload) => runMutation(() => createEvent(payload), ADMIN_EVENT_MESSAGES.CREATE_FAILED),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [refresh],
   )
 
   const update = useCallback(
-    (id, payload) => runMutation(() => updateEvent(id, payload), 'Failed to update event.'),
+    (id, payload) =>
+      runMutation(() => updateEvent(id, payload), ADMIN_EVENT_MESSAGES.UPDATE_FAILED),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [refresh],
   )
 
   const remove = useCallback(
-    (id) => runMutation(() => deleteEvent(id), 'Failed to delete event.'),
+    (id) => runMutation(() => deleteEvent(id), ADMIN_EVENT_MESSAGES.DELETE_FAILED),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [refresh],
   )
 
   const addEventSeats = useCallback(
-    (id, seats) => runMutation(() => addSeats(id, seats), 'Failed to add seats.'),
+    (id, seats) => runMutation(() => addSeats(id, seats), ADMIN_EVENT_MESSAGES.ADD_SEATS_FAILED),
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [refresh],
   )

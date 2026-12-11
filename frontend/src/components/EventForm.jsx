@@ -239,6 +239,7 @@ function EventFormFields({
   )
 }
 
+/** Create/edit event form with client validation and server field-error display. */
 export default function EventForm(props) {
   return <EventFormFields key={props.initialEvent?.id ?? 'create'} {...props} />
 }

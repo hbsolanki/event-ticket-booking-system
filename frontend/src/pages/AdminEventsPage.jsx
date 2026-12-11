@@ -7,10 +7,11 @@ import EventForm from '../components/EventForm.jsx'
 import EventGridSkeleton from '../components/EventGridSkeleton.jsx'
 import Navbar from '../components/Navbar.jsx'
 import Pagination from '../components/Pagination.jsx'
-import { EVENTS_PAGE_SIZE } from '../constants.js'
+import { ADMIN_EVENT_MESSAGES, EVENTS_PAGE_SIZE } from '../constants.js'
 import { useAdminEvents } from '../hooks/useAdminEvents.js'
 import { formatDateTime, formatPrice } from '../utils/formatters.js'
 
+/** Admin dashboard for creating, editing, deleting, and adding seats to events. */
 export default function AdminEventsPage() {
   const {
     events,
@@ -61,7 +62,7 @@ export default function AdminEventsPage() {
     if (outcome.ok) {
       setFeedback({
         variant: 'success',
-        message: formMode === 'edit' ? 'Event updated.' : 'Event created.',
+        message: formMode === 'edit' ? ADMIN_EVENT_MESSAGES.UPDATED : ADMIN_EVENT_MESSAGES.CREATED,
       })
       setFormMode(null)
       setEditingEvent(null)
@@ -83,7 +84,7 @@ export default function AdminEventsPage() {
     setSeatsSubmitting(false)
 
     if (outcome.ok) {
-      setFeedback({ variant: 'success', message: `Added ${seats} seat(s).` })
+      setFeedback({ variant: 'success', message: ADMIN_EVENT_MESSAGES.SEATS_ADDED(seats) })
       setSeatsTarget(null)
     } else {
       const seatErr = outcome.fieldErrors?.seats
@@ -103,7 +104,7 @@ export default function AdminEventsPage() {
     setDeleteTarget(null)
 
     if (outcome.ok) {
-      setFeedback({ variant: 'success', message: 'Event deleted.' })
+      setFeedback({ variant: 'success', message: ADMIN_EVENT_MESSAGES.DELETED })
     } else {
       setFeedback({ variant: 'error', message: outcome.error })
     }
@@ -168,7 +169,7 @@ export default function AdminEventsPage() {
 
         {!loading && !error && events.length === 0 && (
           <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
-            <p className="text-sm text-slate-600">No events yet.</p>
+            <p className="text-sm text-slate-600">{ADMIN_EVENT_MESSAGES.EMPTY}</p>
           </div>
         )}
 

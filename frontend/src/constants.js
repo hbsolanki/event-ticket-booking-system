@@ -21,7 +21,9 @@ export const API_ENDPOINTS = {
   ME: '/auth/me',
   EVENTS: '/events',
   EVENT_SEARCH: '/events/search',
+  EVENT_DETAIL: (eventId) => `/events/${eventId}`,
   EVENT_BOOK: (eventId) => `/events/${eventId}/book`,
+  EVENT_ADD_SEATS: (eventId) => `/events/${eventId}/add-seats`,
   MY_BOOKINGS: '/bookings/me',
   CANCEL_BOOKING: (bookingId) => `/bookings/${bookingId}/cancel`,
 }
@@ -80,4 +82,18 @@ export const BOOKING_MESSAGES = {
   CANCEL_SUCCESS: 'Booking cancelled.',
   EMPTY: 'You have no bookings yet.',
   BOOK_SUCCESS: (tickets, eventName) => `Booked ${tickets} ticket(s) for ${eventName}.`,
+}
+
+/** User-facing messages for admin event management. */
+export const ADMIN_EVENT_MESSAGES = {
+  CREATED: 'Event created.',
+  UPDATED: 'Event updated.',
+  DELETED: 'Event deleted.',
+  SEATS_ADDED: (seats) => `Added ${seats} seat(s).`,
+  CREATE_FAILED: 'Failed to create event.',
+  UPDATE_FAILED: 'Failed to update event.',
+  DELETE_FAILED: 'Failed to delete event.',
+  ADD_SEATS_FAILED: 'Failed to add seats.',
+  EMPTY: 'No events yet.',
+  SEATS_INVALID: 'Enter a whole number of at least 1',
 }

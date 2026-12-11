@@ -1,44 +1,9 @@
-import { useEffect, useId, useRef } from 'react'
+import { useId } from 'react'
+import { useDialogFocusTrap } from '../hooks/useDialogFocusTrap.js'
 
 function ConfirmDialogContent({ title, message, submitting, onConfirm, onCancel }) {
   const titleId = useId()
-  const dialogRef = useRef(null)
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) {
-      return undefined
-    }
-    const focusable = dialog.querySelectorAll(
-      'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
-    )
-    if (focusable.length > 0) {
-      focusable[0].focus()
-    } else {
-      dialog.focus()
-    }
-
-    function handleKeyDown(e) {
-      if (e.key === 'Escape') {
-        onCancel()
-        return
-      }
-      if (e.key === 'Tab' && focusable.length > 0) {
-        const first = focusable[0]
-        const last = focusable[focusable.length - 1]
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
-        }
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [onCancel])
+  const dialogRef = useDialogFocusTrap(onCancel)
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
@@ -78,6 +43,7 @@ function ConfirmDialogContent({ title, message, submitting, onConfirm, onCancel 
   )
 }
 
+/** Accessible confirmation dialog with focus trap and Escape dismissal. */
 export default function ConfirmDialog({
   isOpen,
   title,

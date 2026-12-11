@@ -1,53 +1,19 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useState } from 'react'
 import { X } from 'lucide-react'
+import { ADMIN_EVENT_MESSAGES } from '../constants.js'
+import { useDialogFocusTrap } from '../hooks/useDialogFocusTrap.js'
 
 function AddSeatsDialog({ event, submitting, error, onConfirm, onClose }) {
   const [seats, setSeats] = useState('')
   const [validationError, setValidationError] = useState('')
   const titleId = useId()
-  const dialogRef = useRef(null)
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) {
-      return undefined
-    }
-    const focusable = dialog.querySelectorAll(
-      'button:not([disabled]), [href], input:not([disabled]), [tabindex]:not([tabindex="-1"])',
-    )
-    if (focusable.length > 0) {
-      focusable[0].focus()
-    } else {
-      dialog.focus()
-    }
-
-    function handleKeyDown(e) {
-      if (e.key === 'Escape') {
-        onClose()
-        return
-      }
-      if (e.key === 'Tab' && focusable.length > 0) {
-        const first = focusable[0]
-        const last = focusable[focusable.length - 1]
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault()
-          last.focus()
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault()
-          first.focus()
-        }
-      }
-    }
-
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [onClose])
+  const dialogRef = useDialogFocusTrap(onClose)
 
   function handleSubmit(e) {
     e.preventDefault()
     const num = Number(seats)
     if (seats === '' || !Number.isInteger(num) || num < 1) {
-      setValidationError('Enter a whole number of at least 1')
+      setValidationError(ADMIN_EVENT_MESSAGES.SEATS_INVALID)
       return
     }
     setValidationError('')
@@ -128,6 +94,7 @@ function AddSeatsDialog({ event, submitting, error, onConfirm, onClose }) {
   )
 }
 
+/** Accessible modal dialog for adding seats to an existing event. */
 export default function AddSeatsModal({
   isOpen,
   event,
