@@ -123,7 +123,7 @@ export default function ProfilePage() {
             <h2 className="font-display text-lg font-bold text-slate-900">Account details</h2>
           </div>
 
-          <dl className="mb-5 grid grid-cols-1 gap-3 rounded-xl bg-slate-50 p-4 text-sm sm:grid-cols-2">
+          <dl className="mb-5 grid grid-cols-1 gap-3 rounded-xl bg-slate-50 p-4 text-sm ring-1 ring-slate-200/60 sm:grid-cols-2">
             <div>
               <dt className="font-medium text-slate-500">Email</dt>
               <dd className="mt-0.5 font-semibold text-slate-900">{user?.email}</dd>

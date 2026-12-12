@@ -31,7 +31,7 @@ export default function EventCard({ event, onBook }) {
     CATEGORY_STYLES[event.category] || 'bg-slate-100 text-slate-700 ring-1 ring-inset ring-slate-200'
 
   return (
-    <article className="card-shadow card-shadow-hover group flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-5 transition-all duration-300 hover:-translate-y-1">
+    <article className="card-shadow card-shadow-hover group flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-5 transition-all duration-200 hover:-translate-y-1">
       <div>
         <div className="mb-3 flex items-center justify-between gap-2">
           <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${badgeClass}`}>

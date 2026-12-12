@@ -163,7 +163,7 @@ export default function LandingPage() {
               return (
                 <div
                   key={feature.title}
-                  className="card-shadow card-shadow-hover rounded-2xl border border-slate-100 bg-white p-6 transition-all duration-300 hover:-translate-y-1"
+                  className="card-shadow card-shadow-hover rounded-2xl border border-slate-100 bg-white p-6 transition-all duration-200 hover:-translate-y-1"
                 >
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-100 to-brand-50 text-brand-600 ring-1 ring-brand-200/70">
                     <Icon className="h-5 w-5" aria-hidden="true" />

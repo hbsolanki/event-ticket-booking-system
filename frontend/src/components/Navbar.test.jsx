@@ -81,4 +81,26 @@ describe('Navbar', () => {
       '/profile',
     )
   })
+
+  it('toggles mobile menu by keyboard and closes on Escape', async () => {
+    const user = userEvent.setup()
+    useAuth.mockReturnValue({
+      user: { id: 1, email: 'user@example.com', name: 'Alice', role: 'user' },
+      isAdmin: false,
+      logout: vi.fn(),
+    })
+
+    renderNavbar()
+
+    const toggleBtn = screen.getByRole('button', { name: /toggle navigation menu/i })
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(toggleBtn)
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'true')
+    expect(screen.getByRole('navigation', { name: /mobile navigation/i })).toBeInTheDocument()
+
+    await user.keyboard('{Escape}')
+    expect(toggleBtn).toHaveAttribute('aria-expanded', 'false')
+    expect(screen.queryByRole('navigation', { name: /mobile navigation/i })).not.toBeInTheDocument()
+  })
 })
