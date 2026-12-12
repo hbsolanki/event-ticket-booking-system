@@ -1,6 +1,9 @@
 import { useState } from 'react'
 import { EVENT_CATEGORIES } from '../constants.js'
 
+const INPUT_CLASS =
+  'mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition-shadow duration-150 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200'
+
 function toLocalDateTimeValue(isoString) {
   if (!isoString) {
     return ''
@@ -109,7 +112,7 @@ function EventFormFields({
             type="text"
             value={values.code}
             onChange={(e) => updateField('code', e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className={INPUT_CLASS}
           />
           {fieldError('code') && (
             <p className="mt-1 text-xs text-red-600">{fieldError('code')}</p>
@@ -125,7 +128,7 @@ function EventFormFields({
             type="text"
             value={values.name}
             onChange={(e) => updateField('name', e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className={INPUT_CLASS}
           />
           {fieldError('name') && (
             <p className="mt-1 text-xs text-red-600">{fieldError('name')}</p>
@@ -141,7 +144,7 @@ function EventFormFields({
             type="text"
             value={values.venue}
             onChange={(e) => updateField('venue', e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className={INPUT_CLASS}
           />
           {fieldError('venue') && (
             <p className="mt-1 text-xs text-red-600">{fieldError('venue')}</p>
@@ -156,7 +159,7 @@ function EventFormFields({
             id="event-category"
             value={values.category}
             onChange={(e) => updateField('category', e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
+            className={INPUT_CLASS}
           >
             {EVENT_CATEGORIES.map((cat) => (
               <option key={cat.value} value={cat.value}>
@@ -175,7 +178,7 @@ function EventFormFields({
             type="datetime-local"
             value={values.starts_at}
             onChange={(e) => updateField('starts_at', e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className={INPUT_CLASS}
           />
           {fieldError('starts_at') && (
             <p className="mt-1 text-xs text-red-600">{fieldError('starts_at')}</p>
@@ -192,7 +195,7 @@ function EventFormFields({
             step="0.01"
             value={values.ticket_price}
             onChange={(e) => updateField('ticket_price', e.target.value)}
-            className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+            className={INPUT_CLASS}
           />
           {fieldError('ticket_price') && (
             <p className="mt-1 text-xs text-red-600">{fieldError('ticket_price')}</p>
@@ -209,7 +212,7 @@ function EventFormFields({
               type="number"
               value={values.seats_available}
               onChange={(e) => updateField('seats_available', e.target.value)}
-              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+              className={INPUT_CLASS}
             />
             {fieldError('seats_available') && (
               <p className="mt-1 text-xs text-red-600">{fieldError('seats_available')}</p>
