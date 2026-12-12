@@ -12,12 +12,12 @@ export default function BookingCard({ booking, onCancel }) {
   const event = booking?.event && typeof booking.event === 'object' ? booking.event : null
 
   const badgeClass = isCancelled
-    ? 'bg-slate-100 text-slate-600'
-    : 'bg-emerald-100 text-emerald-800'
+    ? 'bg-slate-100 text-slate-600 ring-1 ring-inset ring-slate-200'
+    : 'bg-emerald-50 text-emerald-700 ring-1 ring-inset ring-emerald-200'
   const badgeLabel = isCancelled ? 'Cancelled' : 'Confirmed'
 
   return (
-    <article className="card-shadow card-shadow-hover flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-5 transition-all duration-300 hover:-translate-y-0.5">
+    <article className="card-shadow card-shadow-hover flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5">
       <div>
         <div className="mb-3 flex items-center justify-between gap-2">
           <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${badgeClass}`}>
@@ -57,7 +57,7 @@ export default function BookingCard({ booking, onCancel }) {
           <button
             type="button"
             onClick={() => setConfirming(true)}
-            className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-700 hover:bg-red-50"
+            className="rounded-lg border border-red-200 px-3 py-1.5 text-sm font-medium text-red-700 transition-colors duration-150 hover:bg-red-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
           >
             Cancel booking
           </button>
@@ -71,14 +71,14 @@ export default function BookingCard({ booking, onCancel }) {
                 setConfirming(false)
                 onCancel(booking)
               }}
-              className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-700"
+              className="rounded-lg bg-red-600 px-3 py-1.5 text-xs font-semibold text-white transition-colors duration-150 hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300"
             >
               Confirm cancel
             </button>
             <button
               type="button"
               onClick={() => setConfirming(false)}
-              className="rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 transition-colors duration-150 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
             >
               Keep
             </button>

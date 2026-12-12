@@ -99,13 +99,13 @@ export default function EventsPage() {
         {!loading && error && (
           <div
             role="alert"
-            className="flex items-center justify-between rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+            className="card-shadow flex flex-col gap-3 rounded-2xl border border-red-200 bg-red-50/90 p-5 text-sm text-red-800 sm:flex-row sm:items-center sm:justify-between"
           >
             <span>{error}</span>
             <button
               type="button"
               onClick={reload}
-              className="rounded-lg bg-red-600 px-3 py-1.5 font-semibold text-white hover:bg-red-700"
+              className="self-start rounded-lg bg-red-600 px-3.5 py-1.5 font-semibold text-white transition-colors duration-150 hover:bg-red-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-300 sm:self-auto"
             >
               Retry
             </button>
