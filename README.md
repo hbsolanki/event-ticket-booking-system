@@ -10,7 +10,7 @@ A full-stack event discovery, ticket booking, and event management platform buil
 ![Tailwind CSS v4](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)
 ![PostgreSQL 16](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 
-**[Live App](FRONTEND_URL)** · **[API Docs (Swagger)](SWAGGER_URL)** · **[Backend API](BACKEND_URL)**
+**[Live app](https://frontend-lime-eight-75.vercel.app)** · **[API docs (Swagger)](https://event-ticket-booking-api-5x8g.onrender.com/api/docs/)** · **[Backend](https://event-ticket-booking-api-5x8g.onrender.com)**
 
 ---
 
@@ -41,6 +41,21 @@ A full-stack event discovery, ticket booking, and event management platform buil
 
 ---
 
+## Live Demo
+
+- **Live app:** https://frontend-lime-eight-75.vercel.app
+- **API docs (Swagger):** https://event-ticket-booking-api-5x8g.onrender.com/api/docs/
+- **Backend:** https://event-ticket-booking-api-5x8g.onrender.com
+
+| Role | Email | Password (`seed_demo` defaults) |
+| --- | --- | --- |
+| Admin | `admin@example.com` | `AdminDemo123!` |
+| User | `user@example.com` | `UserDemo123!` |
+
+> Hosted on free tiers: Render (backend and PostgreSQL) sleeps when idle, so the first request after a quiet period can take about a minute. The free database also expires after a limited time.
+
+---
+
 ## Assessment Checklist
 
 | Requirement | Status | Where It Lives |
@@ -60,9 +75,9 @@ A full-stack event discovery, ticket booking, and event management platform buil
 | Strict Red-Green-Refactor TDD git history | Done | [Git Workflow](#git-workflow) |
 | AI co-author trailers on AI-assisted commits | Done | [Git Workflow](#git-workflow) |
 | "My AI Usage" section | Done | [My AI Usage](#my-ai-usage) |
-| `prompts/` folder with raw chat exports | Pending | `prompts/` (added in final packaging step) |
+| `prompts/` folder with raw chat exports | Planned | `prompts/` (to be added in final export) |
 | Test & coverage report | Done | [Test Report](#test-report) |
-| Live deployment (Render + Vercel) | Pending | `FRONTEND_URL` / `BACKEND_URL` / `SWAGGER_URL` |
+| Live deployment (Render + Vercel) | Done | [Live app](https://frontend-lime-eight-75.vercel.app) · [Backend](https://event-ticket-booking-api-5x8g.onrender.com) |
 
 ---
 
@@ -206,7 +221,7 @@ The frontend calls `GET /api/auth/me` on mount to hydrate user state (`id`, `ema
 
 ## API Reference
 
-Generated from `python manage.py spectacular --file /tmp/schema.yml --validate` (0 errors, 0 warnings). Interactive docs: **[SWAGGER_URL](SWAGGER_URL)**.
+Generated from `python manage.py spectacular --file /tmp/schema.yml --validate` (0 errors, 0 warnings). Interactive docs: **[Swagger UI](https://event-ticket-booking-api-5x8g.onrender.com/api/docs/)**.
 
 | Method | Path | Auth | Description |
 | --- | --- | --- | --- |
@@ -312,10 +327,6 @@ cd frontend && npm run lint && npm run test:coverage
   - **Coverage (`All files`):** `96.2%` Statements · `90.1%` Branches · `95.21%` Functions · `96.11%` Lines.
   - **Uncovered lines:** Mobile menu drawer toggle/links in `Navbar.jsx` (lines 121–145), error/modal edge branches in `AdminEventsPage.jsx` and `useAdminEvents.js`, token-refresh edge branches in `client.js` (lines 43–54, 69), and defensive catch/empty-guard branches in `ProfilePage.jsx`, `EventsPage.jsx`, `EventForm.jsx`, and `AuthContext.jsx`.
 
-| Backend Coverage Terminal | Frontend Coverage Terminal |
-| --- | --- |
-| `PLACEHOLDER: docs/screenshots/11-backend-coverage.png` | `PLACEHOLDER: docs/screenshots/12-frontend-coverage.png` |
-
 ---
 
 ## Git Workflow
@@ -336,8 +347,8 @@ cd frontend && npm run lint && npm run test:coverage
 - **Backend CI (`.github/workflows/backend.yml`):** Runs on every push and PR on `ubuntu-latest` with Python 3.12 and a `postgres:16` service container. Executes `ruff check .`, `ruff format --check .`, `pytest --cov --cov-branch --cov-report=term-missing --cov-report=xml`, and uploads `coverage.xml`.
 - **Frontend CI (`.github/workflows/frontend.yml`):** Runs on every push and PR with Node 20. Executes `npm ci`, `npm run lint` (`oxlint`), `npm run test:coverage`, and `npm run build`.
 - **Deploy targets:**
-  - **Backend (Render):** Needs `DJANGO_SETTINGS_MODULE=config.settings.prod`, `SECRET_KEY`, `DEBUG=False`, `ALLOWED_HOSTS`, `DATABASE_URL`, `CORS_ALLOWED_ORIGINS`.
-  - **Frontend (Vercel):** Root directory `frontend`, needs `VITE_API_BASE_URL`.
+  - **Backend (Render via `render.yaml` Blueprint):** Uses `backend/build.sh` + `gunicorn` + `whitenoise` + Render PostgreSQL. Needs env vars: `PYTHON_VERSION`, `DJANGO_SETTINGS_MODULE`, `DEBUG`, `SECRET_KEY`, `ALLOWED_HOSTS`, `DATABASE_URL`, `CORS_ALLOWED_ORIGINS`, `CSRF_TRUSTED_ORIGINS`.
+  - **Frontend (Vercel with `frontend/vercel.json` SPA routing):** Root directory `frontend`. Needs env var: `VITE_API_BASE_URL`.
 
 ---
 
