@@ -75,7 +75,7 @@ A full-stack event discovery, ticket booking, and event management platform buil
 | Strict Red-Green-Refactor TDD git history | Done | [Git Workflow](#git-workflow) |
 | AI co-author trailers on AI-assisted commits | Done | [Git Workflow](#git-workflow) |
 | "My AI Usage" section | Done | [My AI Usage](#my-ai-usage) |
-| `prompts/` folder with raw chat exports | Planned | `prompts/` (to be added in final export) |
+| `prompts/` folder with raw chat exports | Done | [prompts/](prompts/) |
 | Test & coverage report | Done | [Test Report](#test-report) |
 | Live deployment (Render + Vercel) | Done | [Live app](https://frontend-lime-eight-75.vercel.app) · [Backend](https://event-ticket-booking-api-5x8g.onrender.com) |
 
@@ -372,7 +372,7 @@ cd frontend && npm run lint && npm run test:coverage
 ### What I Reviewed & Reflection
 - I reviewed every phase output, rejected silent test edits during GREEN, verified real API shapes against the running Django server, and audited commit history and coverage tables before merging.
 - **Reflection:** AI dramatically accelerated boilerplate, test coverage, and repetitive UI wiring, but required strict phase gates and real end-to-end verification—especially where mocked frontend responses diverged from real backend payloads.
-- Raw, unedited chat exports will be archived in [`prompts/`](prompts/).
+- Raw, unedited chat exports are archived in [`prompts/`](prompts/).
 
 ---
 
