@@ -6,16 +6,16 @@ function ConfirmDialogContent({ title, message, submitting, onConfirm, onCancel 
   const dialogRef = useDialogFocusTrap(onCancel)
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl focus:outline-none"
+        className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-900/5 focus:outline-none"
       >
-        <h2 id={titleId} className="text-lg font-bold text-slate-900">
+        <h2 id={titleId} className="font-display text-lg font-bold text-slate-900">
           {title}
         </h2>
         <p className="mt-2 text-sm text-slate-600">{message}</p>

@@ -36,7 +36,7 @@ export default function FormField({
           } ${
             error
               ? 'border-red-500 focus:border-red-500 focus:ring-red-200'
-              : 'border-slate-300 focus:border-indigo-500 focus:ring-indigo-200'
+              : 'border-slate-200 focus:border-brand-500 focus:ring-brand-200'
           }`}
         />
       </div>

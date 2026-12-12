@@ -15,7 +15,7 @@ export default function AlertBanner({ variant = 'success', message, onDismiss })
   return (
     <div
       role={isError ? 'alert' : 'status'}
-      className={`flex items-center justify-between gap-3 rounded-xl border p-4 text-sm ${styles}`}
+      className={`card-shadow flex items-center justify-between gap-3 rounded-xl border p-4 text-sm ${styles}`}
     >
       <div className="flex items-center gap-2">
         <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -25,7 +25,7 @@ export default function AlertBanner({ variant = 'success', message, onDismiss })
         <button
           type="button"
           onClick={onDismiss}
-          className="text-xs font-semibold underline hover:no-underline"
+          className="rounded px-1.5 py-0.5 text-xs font-semibold underline hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
         >
           Dismiss
         </button>

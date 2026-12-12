@@ -61,10 +61,24 @@ export default function EventsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
+
+      <section className="border-b border-slate-200/70 bg-gradient-to-br from-brand-700 via-brand-600 to-brand-500">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+          <p className="font-display text-xs font-semibold uppercase tracking-widest text-brand-100">
+            EventHub
+          </p>
+          <h1 className="mt-1 font-display text-3xl font-extrabold text-white sm:text-4xl">
+            Upcoming events
+          </h1>
+          <p className="mt-2 max-w-xl text-sm text-brand-100">
+            Browse concerts, conferences, sports and theatre — then book in seconds.
+          </p>
+        </div>
+      </section>
+
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-        <h1 className="text-2xl font-bold text-slate-900">Upcoming events</h1>
 
         {successMessage && (
           <AlertBanner
@@ -99,12 +113,12 @@ export default function EventsPage() {
         )}
 
         {!loading && !error && events.length === 0 && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
+          <div className="card-shadow rounded-2xl border border-slate-100 bg-white p-10 text-center">
             <p className="text-sm text-slate-600">{EVENT_MESSAGES.EMPTY}</p>
             <button
               type="button"
               onClick={resetFilters}
-              className="mt-4 rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+              className="mt-4 rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
             >
               Reset filters
             </button>

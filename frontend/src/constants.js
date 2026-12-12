@@ -7,6 +7,7 @@ export const STORAGE_KEYS = {
 /** Application route paths. */
 export const ROUTES = {
   HOME: '/',
+  EVENTS: '/events',
   LOGIN: '/login',
   REGISTER: '/register',
   BOOKINGS: '/my-bookings',

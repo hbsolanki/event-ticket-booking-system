@@ -111,16 +111,23 @@ export default function AdminEventsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <div aria-hidden={Boolean(seatsTarget || deleteTarget)}>
         <Navbar />
         <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
         <div className="flex items-center justify-between gap-4">
-          <h1 className="text-2xl font-bold text-slate-900">Manage events</h1>
+          <div>
+            <p className="font-display text-xs font-semibold uppercase tracking-widest text-brand-600">
+              Admin Console
+            </p>
+            <h1 className="mt-1 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+              Manage events
+            </h1>
+          </div>
           <button
             type="button"
             onClick={openCreate}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
             <span>New event</span>
@@ -168,16 +175,16 @@ export default function AdminEventsPage() {
         )}
 
         {!loading && !error && events.length === 0 && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
+          <div className="card-shadow rounded-2xl border border-slate-100 bg-white p-10 text-center">
             <p className="text-sm text-slate-600">{ADMIN_EVENT_MESSAGES.EMPTY}</p>
           </div>
         )}
 
         {!loading && !error && events.length > 0 && (
           <>
-            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="card-shadow overflow-x-auto rounded-2xl border border-slate-100 bg-white">
               <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
-                <thead className="bg-slate-50 text-xs font-semibold uppercase text-slate-500">
+                <thead className="bg-slate-50/80 text-xs font-semibold uppercase text-slate-500">
                   <tr>
                     <th className="px-4 py-3">Code</th>
                     <th className="px-4 py-3">Name</th>
@@ -215,7 +222,7 @@ export default function AdminEventsPage() {
                               setSeatsError('')
                               setSeatsTarget(event)
                             }}
-                            className="inline-flex items-center gap-1 rounded-lg border border-indigo-200 px-2.5 py-1 text-xs font-medium text-indigo-700 hover:bg-indigo-50"
+                            className="inline-flex items-center gap-1 rounded-lg border border-brand-200 px-2.5 py-1 text-xs font-medium text-brand-700 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
                           >
                             <PlusCircle className="h-3.5 w-3.5" aria-hidden="true" />
                             <span>Add seats</span>

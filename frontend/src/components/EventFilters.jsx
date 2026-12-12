@@ -14,7 +14,7 @@ const INITIAL_FILTERS = {
 const CATEGORY_OPTIONS = [{ value: '', label: 'All' }, ...EVENT_CATEGORIES]
 
 const INPUT_CLASS =
-  'mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200'
+  'mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm transition-shadow focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200'
 
 /** Render event search filter controls with client-side range validation. */
 export default function EventFilters({ onApply, onReset, serverErrors = {} }) {
@@ -70,7 +70,7 @@ export default function EventFilters({ onApply, onReset, serverErrors = {} }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
+      className="card-shadow rounded-2xl border border-slate-100 bg-white p-4"
     >
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div>
@@ -181,14 +181,14 @@ export default function EventFilters({ onApply, onReset, serverErrors = {} }) {
         <div className="flex items-end gap-2 sm:col-span-2">
           <button
             type="submit"
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-300"
+            className="rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
           >
             Apply
           </button>
           <button
             type="button"
             onClick={handleReset}
-            className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-slate-200"
+            className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-200"
           >
             Reset
           </button>

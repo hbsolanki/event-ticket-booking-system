@@ -7,7 +7,7 @@ import { MIN_PASSWORD_LENGTH, PROFILE_MESSAGES } from '../constants.js'
 import { useAuth } from '../hooks/useAuth.js'
 
 const INPUT_CLASS =
-  'mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200'
+  'mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm transition-shadow focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200'
 
 function firstError(value) {
   return Array.isArray(value) ? value[0] : value
@@ -105,15 +105,22 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
       <main className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
-        <h1 className="text-2xl font-bold text-slate-900">Profile</h1>
+        <div>
+          <p className="font-display text-xs font-semibold uppercase tracking-widest text-brand-600">
+            Account
+          </p>
+          <h1 className="mt-1 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+            Profile
+          </h1>
+        </div>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="card-shadow rounded-2xl border border-slate-100 bg-white p-6">
           <div className="mb-4 flex items-center gap-2">
-            <User className="h-5 w-5 text-indigo-600" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-slate-900">Account details</h2>
+            <User className="h-5 w-5 text-brand-600" aria-hidden="true" />
+            <h2 className="font-display text-lg font-bold text-slate-900">Account details</h2>
           </div>
 
           <dl className="mb-5 grid grid-cols-1 gap-3 rounded-xl bg-slate-50 p-4 text-sm sm:grid-cols-2">
@@ -155,17 +162,17 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={savingProfile}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 disabled:opacity-60 disabled:shadow-none"
             >
               {savingProfile ? 'Saving...' : 'Save profile'}
             </button>
           </form>
         </section>
 
-        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <section className="card-shadow rounded-2xl border border-slate-100 bg-white p-6">
           <div className="mb-4 flex items-center gap-2">
-            <KeyRound className="h-5 w-5 text-indigo-600" aria-hidden="true" />
-            <h2 className="text-lg font-bold text-slate-900">Security</h2>
+            <KeyRound className="h-5 w-5 text-brand-600" aria-hidden="true" />
+            <h2 className="font-display text-lg font-bold text-slate-900">Security</h2>
           </div>
 
           {passwordFeedback && (
@@ -230,7 +237,7 @@ export default function ProfilePage() {
             <button
               type="submit"
               disabled={savingPassword}
-              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 disabled:opacity-60 disabled:shadow-none"
             >
               {savingPassword ? 'Updating...' : 'Change password'}
             </button>

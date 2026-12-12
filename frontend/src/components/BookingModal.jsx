@@ -12,17 +12,17 @@ function BookingModalDialog({ event, submitting, error, onConfirm, onClose }) {
   const totalPrice = Number(event.ticket_price) * tickets
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4">
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-sm">
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="w-full max-w-md rounded-2xl bg-white p-6 shadow-xl focus:outline-none"
+        className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl ring-1 ring-slate-900/5 focus:outline-none"
       >
         <div className="flex items-start justify-between gap-4">
-          <h2 id={titleId} className="text-lg font-bold text-slate-900">
+          <h2 id={titleId} className="font-display text-lg font-bold text-slate-900">
             Book tickets: {event.name}
           </h2>
           <button
@@ -41,7 +41,7 @@ function BookingModalDialog({ event, submitting, error, onConfirm, onClose }) {
           {event.seats_available} available
         </p>
 
-        <div className="mt-5 flex items-center justify-between rounded-xl border border-slate-200 p-4">
+        <div className="mt-5 flex items-center justify-between rounded-xl border border-slate-100 bg-slate-50/60 p-4">
           <span className="text-sm font-medium text-slate-700">Tickets</span>
           <div className="flex items-center gap-3">
             <button
@@ -49,11 +49,11 @@ function BookingModalDialog({ event, submitting, error, onConfirm, onClose }) {
               aria-label="Decrease tickets"
               disabled={tickets <= 1 || submitting}
               onClick={() => setTickets((t) => Math.max(1, t - 1))}
-              className="rounded-lg border border-slate-300 p-1.5 text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg border border-slate-200 bg-white p-1.5 text-brand-600 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Minus className="h-4 w-4" aria-hidden="true" />
             </button>
-            <span data-testid="ticket-count" className="min-w-6 text-center text-base font-bold">
+            <span data-testid="ticket-count" className="min-w-6 text-center font-display text-base font-bold text-slate-900">
               {tickets}
             </span>
             <button
@@ -61,7 +61,7 @@ function BookingModalDialog({ event, submitting, error, onConfirm, onClose }) {
               aria-label="Increase tickets"
               disabled={tickets >= maxSeats || submitting}
               onClick={() => setTickets((t) => Math.min(maxSeats, t + 1))}
-              className="rounded-lg border border-slate-300 p-1.5 text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+              className="rounded-lg border border-slate-200 bg-white p-1.5 text-brand-600 transition-colors hover:border-brand-300 hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -70,7 +70,7 @@ function BookingModalDialog({ event, submitting, error, onConfirm, onClose }) {
 
         <div className="mt-4 flex items-center justify-between text-sm">
           <span className="text-slate-600">Estimated total</span>
-          <span data-testid="booking-total" className="text-lg font-bold text-slate-900">
+          <span data-testid="booking-total" className="font-display text-lg font-bold text-slate-900">
             {formatPrice(totalPrice)}
           </span>
         </div>
@@ -94,7 +94,7 @@ function BookingModalDialog({ event, submitting, error, onConfirm, onClose }) {
             type="button"
             disabled={submitting}
             onClick={() => onConfirm(tickets)}
-            className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
           >
             {submitting ? 'Confirming...' : 'Confirm booking'}
           </button>

@@ -69,7 +69,7 @@ describe('MyBookingsPage', () => {
     await waitFor(() =>
       expect(screen.getByText(/you have no bookings yet/i)).toBeInTheDocument(),
     )
-    expect(screen.getByRole('link', { name: /browse events/i })).toHaveAttribute('href', '/')
+    expect(screen.getByRole('link', { name: /browse events/i })).toHaveAttribute('href', '/events')
   })
 
   it('shows error state with Retry button', async () => {

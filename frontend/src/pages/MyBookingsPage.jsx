@@ -24,10 +24,17 @@ export default function MyBookingsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen">
       <Navbar />
       <main className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
-        <h1 className="text-2xl font-bold text-slate-900">My bookings</h1>
+        <div>
+          <p className="font-display text-xs font-semibold uppercase tracking-widest text-brand-600">
+            Reservations
+          </p>
+          <h1 className="mt-1 font-display text-2xl font-bold text-slate-900 sm:text-3xl">
+            My bookings
+          </h1>
+        </div>
 
         {feedback && (
           <AlertBanner
@@ -60,11 +67,11 @@ export default function MyBookingsPage() {
         )}
 
         {!loading && !error && bookings.length === 0 && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
+          <div className="card-shadow rounded-2xl border border-slate-100 bg-white p-10 text-center">
             <p className="text-sm text-slate-600">{BOOKING_MESSAGES.EMPTY}</p>
             <Link
-              to={ROUTES.HOME}
-              className="mt-4 inline-block rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              to={ROUTES.EVENTS}
+              className="mt-4 inline-block rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
             >
               Browse events
             </Link>

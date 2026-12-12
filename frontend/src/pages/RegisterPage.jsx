@@ -20,7 +20,7 @@ export default function RegisterPage() {
   const [submitting, setSubmitting] = useState(false)
 
   if (user) {
-    return <Navigate to={ROUTES.HOME} replace />
+    return <Navigate to={ROUTES.EVENTS} replace />
   }
 
   function validate() {
@@ -48,7 +48,7 @@ export default function RegisterPage() {
     setSubmitting(true)
     try {
       await register(email.trim(), password, name.trim())
-      navigate(ROUTES.HOME)
+      navigate(ROUTES.EVENTS)
     } catch (error) {
       const data = error?.response?.data
       if (data && typeof data === 'object') {
@@ -74,10 +74,19 @@ export default function RegisterPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+    <main className="min-h-screen relative flex items-center justify-center overflow-hidden p-4">
+      <div
+        className="pointer-events-none absolute -top-24 -left-24 h-72 w-72 rounded-full bg-brand-400/20 blur-3xl"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-accent-400/20 blur-3xl"
+        aria-hidden="true"
+      />
+
+      <div className="w-full max-w-md card-shadow relative z-10 rounded-2xl border border-slate-100 bg-white/90 p-8 backdrop-blur-sm">
         <div className="mb-6 text-center">
-          <h1 className="text-2xl font-bold text-slate-900">Create your account</h1>
+          <h1 className="font-display text-2xl font-bold text-slate-900">Create your account</h1>
           <p className="mt-1 text-sm text-slate-600">Join EventHub to book tickets</p>
         </div>
 
@@ -126,7 +135,7 @@ export default function RegisterPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-300 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-brand-600 to-brand-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-shadow hover:shadow-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300 disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none"
           >
             <UserPlus className="h-4 w-4" aria-hidden="true" />
             <span>{submitting ? 'Creating account...' : 'Create account'}</span>
@@ -135,7 +144,7 @@ export default function RegisterPage() {
 
         <p className="mt-6 text-center text-sm text-slate-600">
           Already have an account?{' '}
-          <Link to={ROUTES.LOGIN} className="font-medium text-indigo-600 hover:text-indigo-700">
+          <Link to={ROUTES.LOGIN} className="font-medium text-brand-600 hover:text-brand-700">
             Sign in
           </Link>
         </p>

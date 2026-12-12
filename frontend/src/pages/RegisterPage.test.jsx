@@ -14,7 +14,7 @@ function renderRegister() {
       <Routes>
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/login" element={<div>Login Screen</div>} />
-        <Route path="/" element={<div>Events Home</div>} />
+        <Route path="/events" element={<div>Events Home</div>} />
       </Routes>
     </MemoryRouter>,
   )

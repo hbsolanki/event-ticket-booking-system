@@ -17,35 +17,39 @@ export default function BookingCard({ booking, onCancel }) {
   const badgeLabel = isCancelled ? 'Cancelled' : 'Confirmed'
 
   return (
-    <article className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <article className="card-shadow card-shadow-hover flex flex-col justify-between rounded-2xl border border-slate-100 bg-white p-5 transition-all duration-300 hover:-translate-y-0.5">
       <div>
         <div className="mb-3 flex items-center justify-between gap-2">
-          <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold ${badgeClass}`}>
+          <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-semibold ${badgeClass}`}>
             {badgeLabel}
           </span>
-          <span className="font-mono text-xs text-slate-400">{event?.code ?? ''}</span>
+          <span className="rounded-md bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] text-slate-400">
+            {event?.code ?? ''}
+          </span>
         </div>
 
-        <h2 className="text-lg font-bold text-slate-900">{event?.name ?? 'Event'}</h2>
+        <h2 className="font-display text-lg font-bold leading-snug text-slate-900">
+          {event?.name ?? 'Event'}
+        </h2>
 
         <div className="mt-3 space-y-1.5 text-sm text-slate-600">
           <p className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <MapPin className="h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
             <span>{event?.venue ?? ''}</span>
           </p>
           <p className="flex items-center gap-2">
-            <Calendar className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <Calendar className="h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
             <span>{event?.starts_at ? formatDateTime(event.starts_at) : ''}</span>
           </p>
           <p className="flex items-center gap-2">
-            <Ticket className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+            <Ticket className="h-4 w-4 shrink-0 text-brand-400" aria-hidden="true" />
             <span>{booking.tickets} tickets</span>
           </p>
         </div>
       </div>
 
       <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-        <span className="text-base font-bold text-slate-900">
+        <span className="font-display text-base font-bold text-slate-900">
           {formatPrice(booking.total_price)}
         </span>
 

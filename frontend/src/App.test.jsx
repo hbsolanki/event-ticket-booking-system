@@ -23,13 +23,15 @@ describe('App routing', () => {
     expect(screen.getByLabelText(/password/i)).toBeInTheDocument()
   })
 
-  it('redirects anonymous user from / to login form', () => {
+  it('renders public landing page at / for anonymous users and Go to events for logged-in users', () => {
     useAuth.mockReturnValue({ user: null, loading: false, isAdmin: false, login: vi.fn() })
-    renderApp('/')
-    expect(screen.getByLabelText(/email/i)).toBeInTheDocument()
-  })
+    const { unmount } = renderApp('/')
+    expect(screen.getAllByRole('link', { name: /get started/i })[0]).toHaveAttribute(
+      'href',
+      '/register',
+    )
+    unmount()
 
-  it('renders Upcoming events heading at / for authenticated user and shows My bookings link', () => {
     useAuth.mockReturnValue({
       user: { id: 1, email: 'user@example.com', role: 'user' },
       loading: false,
@@ -37,6 +39,25 @@ describe('App routing', () => {
       logout: vi.fn(),
     })
     renderApp('/')
+    expect(screen.getAllByRole('link', { name: /go to events/i })[0]).toHaveAttribute(
+      'href',
+      '/events',
+    )
+  })
+
+  it('redirects anonymous user from /events to /login and renders Upcoming events when authenticated', () => {
+    useAuth.mockReturnValue({ user: null, loading: false, isAdmin: false, login: vi.fn() })
+    const { unmount } = renderApp('/events')
+    expect(screen.getByLabelText(/email/i)).toBeInTheDocument()
+    unmount()
+
+    useAuth.mockReturnValue({
+      user: { id: 1, email: 'user@example.com', role: 'user' },
+      loading: false,
+      isAdmin: false,
+      logout: vi.fn(),
+    })
+    renderApp('/events')
     expect(screen.getByRole('heading', { name: /upcoming events/i })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /my bookings/i })).toHaveAttribute(
       'href',
@@ -73,7 +94,9 @@ describe('App routing', () => {
       logout: vi.fn(),
     })
     const { unmount: unmountUser } = renderApp('/admin')
-    expect(screen.getByRole('heading', { name: /upcoming events/i })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: /discover unforgettable events/i }),
+    ).toBeInTheDocument()
     expect(screen.queryByRole('link', { name: /^admin$/i })).not.toBeInTheDocument()
     unmountUser()
 

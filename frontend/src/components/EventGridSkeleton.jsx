@@ -8,7 +8,7 @@ export default function EventGridSkeleton({ count = 6 }) {
       {Array.from({ length: count }).map((_, index) => (
         <div
           key={index}
-          className="h-56 animate-pulse rounded-2xl border border-slate-200 bg-white p-5"
+          className="card-shadow h-56 animate-pulse rounded-2xl border border-slate-100 bg-white p-5"
         >
           <div className="h-4 w-20 rounded bg-slate-200" />
           <div className="mt-4 h-6 w-3/4 rounded bg-slate-200" />

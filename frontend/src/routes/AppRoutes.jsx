@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { ROUTES } from '../constants.js'
 import AdminEventsPage from '../pages/AdminEventsPage.jsx'
 import EventsPage from '../pages/EventsPage.jsx'
+import LandingPage from '../pages/LandingPage.jsx'
 import LoginPage from '../pages/LoginPage.jsx'
 import MyBookingsPage from '../pages/MyBookingsPage.jsx'
 import ProfilePage from '../pages/ProfilePage.jsx'
@@ -12,10 +13,11 @@ import { AdminRoute, ProtectedRoute } from './ProtectedRoute.jsx'
 export default function AppRoutes() {
   return (
     <Routes>
+      <Route path={ROUTES.HOME} element={<LandingPage />} />
       <Route path={ROUTES.LOGIN} element={<LoginPage />} />
       <Route path={ROUTES.REGISTER} element={<RegisterPage />} />
       <Route
-        path={ROUTES.HOME}
+        path={ROUTES.EVENTS}
         element={
           <ProtectedRoute>
             <EventsPage />
