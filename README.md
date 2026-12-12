@@ -378,4 +378,4 @@ cd frontend && npm run lint && npm run test:coverage
 
 ## Author
 
-**Hardik Solanki** — [GitHub (@hbsolanki)](https://github.com/hbsolanki) · `CONTACT_PLACEHOLDER`
+**Hardik Solanki** — [GitHub (@hbsolanki)](https://github.com/hbsolanki) · [LinkedIn](https://www.linkedin.com/in/hbsolanki/) · [hbsolanki0524@gmail.com](mailto:hbsolanki0524@gmail.com)
